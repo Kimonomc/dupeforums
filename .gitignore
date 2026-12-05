@@ -4,3 +4,6 @@
 .env
 *.log
 .DS_Store
+
+# speedtest probe blobs (generated on server, not source)
+public/speedtest/*.bin

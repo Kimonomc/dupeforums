@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DupeForums 节点测速</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12161d; --panel2:#171c25; --line:#2a3140;
+    --ink:#e8ecf3; --dim:#9aa4b2; --grass:#71bd45; --gold:#ffcb05; --red:#e05545;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;
+       background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+       background-size:28px 28px;}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .logo{width:34px;height:34px;background:var(--grass);box-shadow:inset -6px -6px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.25);flex:0 0 auto}
+  h1{font-size:20px;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:12px;margin-bottom:20px}
+  .bar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  button{background:var(--grass);color:#08110a;border:0;padding:9px 22px;font-weight:700;font-size:14px;cursor:pointer;
+         box-shadow:inset -4px -4px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.28);}
+  button:disabled{opacity:.45;cursor:wait}
+  button.ghost{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .note{color:var(--dim);font-size:12px}
+  .node{background:var(--panel);border:1px solid var(--line);margin-bottom:14px;padding:14px 16px}
+  .node.best{border-color:var(--grass);box-shadow:0 0 0 1px var(--grass)}
+  .nhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .nhead h3{font-size:15px}
+  .tag{font-size:11px;color:var(--dim);font-family:var(--mono)}
+  .badge{margin-left:auto;font-size:11px;padding:2px 8px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+  .badge.ok{color:var(--grass);border-color:var(--grass)}
+  .badge.bad{color:var(--red);border-color:var(--red)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .m{background:var(--panel2);border:1px solid var(--line);padding:8px 10px}
+  .m .k{font-size:11px;color:var(--dim)}
+  .m .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:2px}
+  .m .v small{font-size:11px;color:var(--dim);font-weight:400}
+  .v.good{color:var(--grass)} .v.mid{color:var(--gold)} .v.bad{color:var(--red)}
+  .prog{height:4px;background:var(--panel2);margin-top:10px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--grass);transition:width .25s}
+  .sum{background:var(--panel);border:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--dim);margin-top:4px}
+  .sum b{color:var(--ink)}
+  footer{margin-top:26px;color:var(--dim);font-size:11px;font-family:var(--mono)}
+  @media(max-width:560px){.metrics{grid-template-columns:repeat(3,1fr)}.m .v{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo"></div><h1>DupeForums 节点测速</h1></header>
+  <div class="sub">从你的浏览器实测各节点延迟：1 KiB 探针 ×5 取中位数与抖动，并检测 CDN 边缘缓存命中。<b>不测下载速度</b>。结果受本地网络影响，建议多次测量取最优。</div>
+  <div class="bar">
+    <button id="go">开始测速</button>
+    <button id="again" class="ghost" disabled>再测一次</button>
+    <span class="note" id="env"></span>
+  </div>
+  <div id="nodes"></div>
+  <div class="sum" id="sum">点击「开始测速」，约 10 秒完成全部节点。</div>
+  <footer>cdn.dupeforums.net · speedtest v2 (latency only) · probes: /speedtest/ping.bin (1 KiB)</footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var NODES=[
+    {id:'cdn', name:'CDN 边缘节点', host:'cdn.dupeforums.net', ping:'https://cdn.dupeforums.net/speedtest/ping.bin', cdn:true},
+    {id:'main',name:'主站直连',     host:'dupeforums.net',     ping:'https://dupeforums.net/speedtest/ping.bin', cdn:false},
+    {id:'dl',  name:'下载站直连',   host:'downloadserver.dupeforums.net', ping:'https://downloadserver.dupeforums.net/speedtest/ping.bin', cdn:false}
+  ];
+  var $=function(s){return document.querySelector(s);};
+  var nodesEl=$('#nodes'), sumEl=$('#sum'), goBtn=$('#go'), againBtn=$('#again');
+  $('#env').textContent='当前出口：'+location.hostname+' · '+new Date().toLocaleString('zh-CN',{hour12:false});
+
+  function card(n){
+    var d=document.createElement('div');
+    d.className='node'; d.id='n-'+n.id;
+    d.innerHTML='<div class="nhead"><h3>'+n.name+'</h3><span class="tag">'+n.host+'</span><span class="badge" id="b-'+n.id+'">待测</span></div>'
+      +'<div class="metrics">'
+      +'<div class="m"><div class="k">中位延迟</div><div class="v" id="lat-'+n.id+'">—</div></div>'
+      +'<div class="m"><div class="k">抖动</div><div class="v" id="jit-'+n.id+'">—</div></div>'
+      +(n.cdn?'<div class="m"><div class="k">边缘缓存</div><div class="v" id="cache-'+n.id+'">—</div></div>'
+             :'<div class="m"><div class="k">丢包率</div><div class="v" id="loss-'+n.id+'">—</div></div>')
+      +'</div><div class="prog"><i id="p-'+n.id+'"></i></div>';
+    nodesEl.appendChild(d);
+  }
+  NODES.forEach(card);
+
+  function set(id,txt,cls){ var e=$('#'+id); if(!e)return; e.textContent=txt; e.className='v'+(cls?' '+cls:''); }
+  function badge(id,txt,cls){ var e=$('#b-'+id); e.textContent=txt; e.className='badge'+(cls?' '+cls:''); }
+  function prog(id,f){ $('#p-'+id).style.width=Math.round(f*100)+'%'; }
+  function latCls(ms){ return ms<80?'good':(ms<200?'mid':'bad'); }
+
+  function median(a){ a=a.slice().sort(function(x,y){return x-y;}); var m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; }
+
+  async function pingTimes(url,count){
+    var ok=[],fails=0;
+    for(var i=0;i<count;i++){
+      var t0=performance.now();
+      try{
+        var r=await fetch(url+'?_='+Math.random().toString(36).slice(2),{cache:'no-store',mode:'cors'});
+        if(!r.ok) throw new Error('http '+r.status);
+        await r.arrayBuffer();
+        ok.push(performance.now()-t0);
+      }catch(e){ fails++; }
+      prog(thisNode, (i+1)/count*0.9);
+    }
+    return {ok:ok,fails:fails};
+  }
+  var thisNode='';
+
+  async function runNode(n){
+    thisNode=n.id;
+    badge(n.id,'测速中…');
+    var pr=await pingTimes(n.ping,5);
+    var res={id:n.id,name:n.name,lat:null,jit:null,loss:pr.fails/5,cache:null,via:null};
+    if(pr.ok.length){
+      res.lat=median(pr.ok);
+      res.jit=median(pr.ok.map(function(x){return Math.abs(x-res.lat);}));
+      set('lat-'+n.id,res.lat.toFixed(0)+' ms',latCls(res.lat));
+      set('jit-'+n.id,'±'+res.jit.toFixed(0)+' ms');
+    }else{
+      set('lat-'+n.id,'不可达','bad'); set('jit-'+n.id,'—');
+    }
+    if(n.cdn){
+      try{
+        var h=await fetch(n.ping,{method:'HEAD',cache:'no-store',mode:'cors'});
+        res.via=h.headers.get('L-VIA')||h.headers.get('X-Cache')||null;
+        var t0=performance.now();
+        var h2=await fetch(n.ping,{cache:'force-cache',mode:'cors'});
+        await h2.arrayBuffer();
+        var warm=performance.now()-t0;
+        res.cache=(h2.headers.get('Age')!==null)||warm<Math.max(8,res.lat*0.35);
+        set('cache-'+n.id,res.cache?'命中':'回源',res.cache?'good':'mid');
+      }catch(e){ set('cache-'+n.id,'—'); }
+      if(res.via){ var tagEl=document.querySelector('#n-'+n.id+' .tag'); tagEl.textContent=n.host+' · edge '+res.via.slice(0,18); }
+    }else{
+      set('loss-'+n.id,(res.loss*100).toFixed(0)+'%',res.loss===0?'good':(res.loss<0.4?'mid':'bad'));
+    }
+    prog(n.id,1);
+    if(res.lat===null) badge(n.id,'失败','bad');
+    else badge(n.id,'完成','ok');
+    return res;
+  }
+
+  async function runAll(){
+    goBtn.disabled=true; againBtn.disabled=true;
+    sumEl.innerHTML='测速中…';
+    document.querySelectorAll('.node').forEach(function(e){e.classList.remove('best');});
+    var results=[];
+    for(var i=0;i<NODES.length;i++){ results.push(await runNode(NODES[i])); }
+    var ok=results.filter(function(r){return r.lat!==null;});
+    if(!ok.length){ sumEl.innerHTML='<b>全部节点不可达</b>：请检查本地网络或稍后重试。'; }
+    else{
+      ok.sort(function(a,b){return a.lat-b.lat;});
+      var best=ok[0];
+      document.getElementById('n-'+best.id).classList.add('best');
+      var parts=ok.map(function(r){return r.name+' <b>'+r.lat.toFixed(0)+'ms</b>';});
+      sumEl.innerHTML='最优节点：<b>'+best.name+'</b>（中位延迟 '+best.lat.toFixed(0)+' ms，抖动 ±'+best.jit.toFixed(0)+' ms）· '+parts.join(' / ')+' · 仅延迟指标，未测下载速度。';
+    }
+    goBtn.disabled=false; againBtn.disabled=false;
+    goBtn.textContent='重新测速';
+  }
+  goBtn.addEventListener('click',runAll);
+  againBtn.addEventListener('click',runAll);
+})();
+</script>
+</body>
+</html>

@@ -241,6 +241,10 @@ class AdminController extends Controller
              LEFT JOIN users a ON a.id=s.reviewed_by
              WHERE s.status<>'pending' ORDER BY s.reviewed_at DESC LIMIT 100"
         );
+        DB::insert(
+            "INSERT INTO audit_logs (admin_id, action, target_type, target_id, detail, created_at) VALUES (?, 'view_task_key_submissions', 'task_submissions', 0, ?, NOW())",
+            [Auth::id() ?: 1, json_encode(['pending' => count($pending), 'processed' => count($processed)], JSON_UNESCAPED_UNICODE)]
+        );
         return $this->view('admin/task_submissions', [
             'title'     => \App\Core\__('be.0049'),
             'pending'   => $pending,

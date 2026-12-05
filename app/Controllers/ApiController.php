@@ -74,10 +74,6 @@ class ApiController extends Controller
             RateLimiter::recordIpAttempt($ip, 'api_login', $identifier, false);
             return $this->fail(401, \App\Core\__('be.0252'));
         }
-        if (Hash::isHash((string)$user['password_hash'])) {
-            DB::execute("UPDATE users SET password_hash=? WHERE id=?", [$password, (int)$user['id']]);
-            $user['password_hash'] = $password;
-        }
         if ($user['status'] !== 'active') {
             return $this->fail(403, \App\Core\__('be.0251'));
         }

@@ -155,11 +155,11 @@ class AntiCheatService
                 error_log('[反作弊AI] 写入封禁失败: ' . $e->getMessage());
             }
             self::logVerdict('login', $userId, $verdict, $applied ? 'purchase_banned' : 'ban_failed', $logCtx);
-            error_log("[反作弊AI] scene=login uid={$userId} ip={$ip} 判定可疑：{$verdict['reason']}，已自动限制购买");
+            error_log("[反作弊AI] scene=login uid={$userId} ip=" . substr(hash('sha256', $ip), 0, 12) . " 判定可疑：{$verdict['reason']}，已自动限制购买");
             return $verdict;
         }
         self::logVerdict('login', $userId, $verdict, 'none_not_suspicious', $logCtx);
-        error_log("[反作弊AI] scene=login uid={$userId} ip={$ip} 判定不可疑：{$verdict['reason']}");
+        error_log("[反作弊AI] scene=login uid={$userId} ip=" . substr(hash('sha256', $ip), 0, 12) . " 判定不可疑：{$verdict['reason']}");
         return $verdict;
     }
 
@@ -169,16 +169,16 @@ class AntiCheatService
         try {
             $dir = dirname(__DIR__, 2) . '/storage/logs';
             if (!is_dir($dir)) {
-                @mkdir($dir, 0775, true);
+                @mkdir($dir, 0750, true);
             }
             $entry = [
                 'time'        => date('c'),
                 'event'       => 'auto_review',
                 'scene'       => $scene,
                 'user_id'     => $userId,
-                'ip'          => $ctx['ip'] ?? null,
+                'ip'          => isset($ctx['ip']) ? substr(hash('sha256', (string)$ctx['ip']), 0, 12) : null,
                 'city'        => $ctx['city'] ?? null,
-                'ua'          => isset($ctx['ua']) ? mb_substr((string)$ctx['ua'], 0, 200, 'UTF-8') : null,
+                'ua'          => isset($ctx['ua']) ? substr(hash('sha256', (string)$ctx['ua']), 0, 12) : null,
                 'fingerprint' => !empty($ctx['fp']) ? self::fpSummary((string)$ctx['fp']) : null,
                 'model'       => self::PRIMARY_MODEL . ' / ' . self::FALLBACK_MODEL,
                 'verdict'     => $verdict,
@@ -188,7 +188,7 @@ class AntiCheatService
             ];
             $file = $dir . '/anticheat-ai.log';
             file_put_contents($file, json_encode($entry, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
-            @chmod($file, 0664);
+            @chmod($file, 0640);
         } catch (\Throwable $e) {
             error_log('[反作弊AI] 写判定日志失败: ' . $e->getMessage());
         }
@@ -197,46 +197,30 @@ class AntiCheatService
     /** 登录场景 AI 判定 */
     private static function judgeLoginContext(array $me, array $cands, string $ip, string $ua, string $fp, string $city): ?array
     {
-        $candDesc = function (array $u) use ($ip): string {
+        $agg = ['n' => 0, 'fp' => 0, 'ua' => 0, 'reg' => 0, 'qq' => 0];
+        foreach (array_slice($cands, 0, 5) as $u) {
+            $agg['n']++;
             $uFp = (string)($u['register_fp'] ?? '');
             if ($uFp === '') $uFp = (string)($u['last_fp'] ?? '');
-            return sprintf(
-                'ID:%s，用户名:%s，邮箱:%s，注册时间:%s，注册IP:%s，注册UA:%s，设备指纹:%s，最近登录IP:%s，最近登录UA:%s，QQ绑定:%s，与本次登录IP相同:%s',
-                $u['id'] ?? '?',
-                $u['username'] ?? '?',
-                self::maskEmail((string)($u['email'] ?? '')),
-                $u['created_at'] ?? '?',
-                $u['register_ip'] ?? '?',
-                $u['register_ua'] ?? '?',
-                self::fpSummary($uFp),
-                $u['last_login_ip'] ?: '无',
-                $u['last_login_ua'] ?: '无',
-                !empty($u['qq_openid']) ? '已绑定' : '未绑定',
-                (string)($u['register_ip'] ?? '') === $ip || (string)($u['last_login_ip'] ?? '') === $ip ? '是' : '否'
-            );
-        };
-        $lines = '';
-        $fpDiff = '';
-        foreach (array_slice($cands, 0, 5) as $i => $u) {
-            $lines .= '关联账号' . ($i + 1) . '：' . $candDesc($u) . "\n";
-            $uFp = (string)($u['register_fp'] ?? '');
-            if ($uFp === '') $uFp = (string)($u['last_fp'] ?? '');
-            $cmp = self::fpCompare($fp, $uFp);
-            if ($cmp !== '') {
-                $fpDiff .= '与关联账号' . ($i + 1) . '的指纹比对：' . $cmp . "\n";
-            }
+            if (self::fpCompare($fp, $uFp) !== '') $agg['fp']++;
+            if ((string)($u['register_ua'] ?? '') === $ua || (string)($u['last_login_ua'] ?? '') === $ua) $agg['ua']++;
+            if (abs(time() - strtotime((string)($u['created_at'] ?? 'now'))) < 7 * 86400) $agg['reg']++;
+            if (!empty($u['qq_openid']) && !empty($me['qq_openid']) && $u['qq_openid'] !== $me['qq_openid']) $agg['qq']++;
         }
-
+        $lines = "同IP关联账号数:{$agg['n']}；指纹相同数:{$agg['fp']}；UA相同数:{$agg['ua']}；注册7天内数:{$agg['reg']}；绑定不同QQ数:{$agg['qq']}\n";
+        $fpDiff = '';
         $systemPrompt = '你是论坛反作弊审核员，判断某个已注册账号本次登录时，是否与同网络下的其他账号为同一人操作（多开小号）。'
             . '重要：仅凭登录IP相同不足以判定可疑（可能是家人/室友/校园网共享出口IP），必须结合附加证据。'
             . '判定可疑的典型特征：浏览器指纹（canvas/显卡/屏幕/时区）相同、设备UA完全一致、注册时间接近、绑定不同QQ号、用户名或邮箱风格相似。'
             . '若UA明显不同（不同设备或浏览器）、指纹不同，应判定为不可疑。'
             . '只输出JSON：{"suspicious":true或false,"reason":"30字以内中文原因"}，不要输出其他任何内容。';
-        $userPrompt = "场景：用户登录\n本次登录IP：{$ip}\n登录城市：{$city}\n本次登录UA：{$ua}\n本次登录设备指纹：" . self::fpSummary($fp) . "\n"
-            . '被审查账号：ID:' . ($me['id'] ?? '?') . '，用户名:' . ($me['username'] ?? '?') . '，邮箱:' . self::maskEmail((string)($me['email'] ?? ''))
-            . '，注册时间:' . ($me['created_at'] ?? '?') . '，注册IP:' . ($me['register_ip'] ?? '?') . '，QQ绑定:' . (!empty($me['qq_openid']) ? '已绑定' : '未绑定') . "\n"
-            . $lines . $fpDiff;
-
+        $rid = bin2hex(random_bytes(6));
+        $ipH = substr(hash('sha256', $ip), 0, 12);
+        $uaH = substr(hash('sha256', $ua), 0, 12);
+        $regDays = (int)floor((time() - strtotime((string)($me['created_at'] ?? 'now'))) / 86400);
+        $userPrompt = "场景：用户登录\n会话标识:{$rid}\n本次登录IP摘要:{$ipH}\n登录城市:{$city}\n本次登录UA摘要:{$uaH}\n本次登录设备指纹摘要:" . self::fpSummary($fp) . "\n"
+            . '被审查账号：注册天数:' . $regDays . '，QQ绑定:' . (!empty($me['qq_openid']) ? '已绑定' : '未绑定') . "\n"
+            . $lines;
         return self::askModels($systemPrompt, $userPrompt);
     }
 
@@ -247,40 +231,28 @@ class AntiCheatService
     public static function judgeMultiAccount(array $newUser, array $existingUsers, string $scene): ?array
     {
         $sceneText = $scene === 'register' ? '新账号注册' : 'QQ绑定';
-        $desc = function (array $u): string {
-            return sprintf(
-                'ID:%s，用户名:%s，邮箱:%s，注册时间:%s，注册UA:%s，设备指纹:%s，QQ绑定:%s',
-                $u['id'] ?? '?',
-                $u['username'] ?? '?',
-                self::maskEmail((string)($u['email'] ?? '')),
-                $u['created_at'] ?? '?',
-                $u['register_ua'] ?? '?',
-                self::fpSummary((string)($u['register_fp'] ?? '')),
-                !empty($u['qq_openid']) ? '已绑定' : '未绑定'
-            );
-        };
-        $existLines = '';
-        foreach (array_slice($existingUsers, 0, 5) as $i => $u) {
-            $existLines .= '关联账号' . ($i + 1) . '：' . $desc($u) . "\n";
+        $agg = ['n' => 0, 'fp' => 0, 'ua' => 0, 'reg' => 0, 'qq' => 0];
+        $nua = (string)($newUser['register_ua'] ?? '');
+        $nfp = (string)($newUser['register_fp'] ?? '');
+        foreach (array_slice($existingUsers, 0, 5) as $u) {
+            $agg['n']++;
+            if (self::fpCompare($nfp, (string)($u['register_fp'] ?? '')) !== '') $agg['fp']++;
+            if ((string)($u['register_ua'] ?? '') === $nua && $nua !== '') $agg['ua']++;
+            if (abs(strtotime((string)($u['created_at'] ?? 'now')) - strtotime((string)($newUser['created_at'] ?? 'now'))) < 7 * 86400) $agg['reg']++;
+            if (!empty($u['qq_openid']) && !empty($newUser['qq_openid']) && $u['qq_openid'] !== $newUser['qq_openid']) $agg['qq']++;
         }
-
-        // 指纹逐项比对结果（服务端预先算好，降低小模型理解负担）
+        $existLines = "同IP已有账号数:{$agg['n']}；指纹相同数:{$agg['fp']}；UA相同数:{$agg['ua']}；注册间隔7天内数:{$agg['reg']}；绑定不同QQ数:{$agg['qq']}\n";
         $fpDiff = '';
-        foreach (array_slice($existingUsers, 0, 5) as $i => $u) {
-            $cmp = self::fpCompare((string)($newUser['register_fp'] ?? ''), (string)($u['register_fp'] ?? ''));
-            if ($cmp !== '') {
-                $fpDiff .= '与关联账号' . ($i + 1) . '的指纹比对：' . $cmp . "\n";
-            }
-        }
-
         $systemPrompt = '你是论坛反作弊审核员，判断同一注册IP下的新账号是否为同一人恶意多开小号以刷取绑定/任务奖励。'
             . '重要：仅凭注册IP相同不足以判定可疑（可能是家人/室友/校园网共享出口IP），必须结合附加证据。'
             . '判定可疑的典型特征：设备UA完全相同、浏览器指纹（canvas/显卡/屏幕/时区）相同、注册时间接近、绑定不同QQ号、用户名或邮箱风格相似。'
             . '若UA明显不同（不同设备或浏览器）、指纹不同、注册时间间隔很久，应判定为不可疑。'
             . '只输出JSON：{"suspicious":true或false,"reason":"30字以内中文原因"}，不要输出其他任何内容。';
-        $userPrompt = "场景：{$sceneText}\n注册IP：" . ($newUser['register_ip'] ?? '?') . "\n"
-            . '新账号：' . $desc($newUser) . "\n" . $existLines . $fpDiff;
-
+        $rid = bin2hex(random_bytes(6));
+        $ipH = substr(hash('sha256', (string)($newUser['register_ip'] ?? '')), 0, 12);
+        $uaH = substr(hash('sha256', $nua), 0, 12);
+        $userPrompt = "场景：{$sceneText}\n会话标识:{$rid}\n注册IP摘要:{$ipH}\n新账号UA摘要:{$uaH}\n新账号指纹摘要:" . self::fpSummary($nfp) . "\n"
+            . '新账号QQ绑定:' . (!empty($newUser['qq_openid']) ? '已绑定' : '未绑定') . "\n" . $existLines;
         return self::askModels($systemPrompt, $userPrompt);
     }
 
@@ -374,19 +346,8 @@ class AntiCheatService
     /** 指纹摘要（供 AI 阅读） */
     private static function fpSummary(string $fpJson): string
     {
-        $fp = json_decode($fpJson, true);
-        if (!is_array($fp) || empty($fp)) return '无';
-        $parts = [];
-        if (!empty($fp['screen'])) $parts[] = '屏幕' . $fp['screen'];
-        if (isset($fp['tz']) && is_numeric($fp['tz'])) $parts[] = '时区UTC' . sprintf('%+g', -((float)$fp['tz']) / 60);
-        if (!empty($fp['lang'])) $parts[] = '语言' . $fp['lang'];
-        if (!empty($fp['platform'])) $parts[] = '平台' . $fp['platform'];
-        if (!empty($fp['cores'])) $parts[] = 'CPU' . $fp['cores'] . '核';
-        if (!empty($fp['mem'])) $parts[] = '内存' . $fp['mem'] . 'G';
-        if (!empty($fp['touch'])) $parts[] = '触屏';
-        if (!empty($fp['canvas'])) $parts[] = 'canvas#' . substr((string)$fp['canvas'], 0, 10);
-        if (!empty($fp['webgl'])) $parts[] = '显卡:' . mb_substr((string)$fp['webgl'], 0, 50);
-        return $parts ? implode('，', $parts) : '无';
+        if ($fpJson === '') return '无';
+        return 'fp#' . substr(hash('sha256', $fpJson), 0, 12);
     }
 
     /** 指纹逐项比对（供 AI 阅读），返回如「相同:canvas指纹、屏幕、时区；不同:语言」；任一方无指纹返回空串 */

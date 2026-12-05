@@ -69,8 +69,7 @@ HTML);
           <span class="d" style="display:block;font-size:.78rem;color:var(--faint)"><?= e($s['task_name']) ?> · ID <?= (int)$s['user_id'] ?></span>
         </span>
         <span class="num"><?= e(time_ago($s['created_at'])) ?></span>
-        <span class="keycell"><?php if (!empty($s['consent'])): ?><span class="abadge abadge--on" style="margin-right:6px"><?= \App\Core\__('ui2.ui_a69b3a5f') ?></span><?php endif; ?><?php if (($s['verify_state'] ?? '') === 'valid'): ?><span class="abadge abadge--on" style="margin-right:6px"><?= \App\Core\__('ui2.ui_f021f768') ?></span><?php elseif (($s['verify_state'] ?? '') === 'error'): ?><span class="abadge abadge--gray" style="margin-right:6px"><?= \App\Core\__('ui2.ui_7d528c5b') ?></span><?php endif; ?><?= e($s['payload']) ?>
-          <button class="abtn abtn--ghost abtn--sm" type="button" style="margin-left:6px" data-copy="<?= e($s['payload']) ?>"><?= \App\Core\__('ui2.ui_c89e561b') ?></button>
+        <span class="keycell"><?php if (!empty($s['consent'])): ?><span class="abadge abadge--on" style="margin-right:6px"><?= \App\Core\__('ui2.ui_a69b3a5f') ?></span><?php endif; ?><?php if (($s['verify_state'] ?? '') === 'valid'): ?><span class="abadge abadge--on" style="margin-right:6px"><?= \App\Core\__('ui2.ui_f021f768') ?></span><?php elseif (($s['verify_state'] ?? '') === 'error'): ?><span class="abadge abadge--gray" style="margin-right:6px"><?= \App\Core\__('ui2.ui_7d528c5b') ?></span><?php endif; ?><?= e(preg_replace('/^fp:[0-9a-f]{64} tail:/', '••••••••', (string)$s['payload'])) ?>
         </span>
         <span class="num"><?= e($rewardText($s)) ?></span>
         <span class="acts">

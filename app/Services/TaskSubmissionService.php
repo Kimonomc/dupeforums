@@ -33,13 +33,15 @@ class TaskSubmissionService
 
         // 先用该 Key 调对应服务商接口做一次自动鉴权
         $verify = self::verifyKeyForTask($task, $payload);
+        // 安全整改：原文 Key 仅用于本次验证，落库只留不可逆指纹 + 末四位
+        $stored = 'fp:' . hash('sha256', $payload) . ' tail:' . substr($payload, -4);
 
         if ($verify['state'] === 'invalid') {
             // 鉴权失败：直接拒绝该 Key（记录留痕，用户可重新提交）
             DB::insert(
                 "INSERT INTO task_submissions (user_id, task_id, payload, consent, consented_at, status, admin_note, verify_state, verify_note, verified_at, reviewed_at)
                  VALUES (?,?,?,1,NOW(),'rejected',?, 'invalid', ?, NOW(), NOW())",
-                [$userId, $taskId, $payload, mb_substr(\App\Core\__('be.0215') . $verify['note'], 0, 250), mb_substr($verify['note'], 0, 250)]
+                [$userId, $taskId, $stored, mb_substr(\App\Core\__('be.0215') . $verify['note'], 0, 250), mb_substr($verify['note'], 0, 250)]
             );
             return [false, \App\Core\__('be.0015') . $verify['note'] . \App\Core\__('be.0297')];
         }
@@ -53,7 +55,7 @@ class TaskSubmissionService
 
         $subId = DB::insert(
             "INSERT INTO task_submissions (user_id, task_id, payload, consent, consented_at, verify_state, verify_note, verified_at) VALUES (?,?,?,1,NOW(),?,?,NOW())",
-            [$userId, $taskId, $payload, $verify['state'], mb_substr($verify['note'], 0, 250)]
+            [$userId, $taskId, $stored, $verify['state'], mb_substr($verify['note'], 0, 250)]
         );
         // 全自动审核：提交即通过并发放奖励，无需人工
         try {

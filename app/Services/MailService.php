@@ -58,7 +58,7 @@ class MailService
             return ['ok' => true, 'error' => ''];
         } catch (\Throwable $e) {
             $msg = $e->getMessage();
-            error_log('[Mail] 发送失败（to=' . $to . '）：' . $msg);
+            error_log('[Mail] 发送失败（to=' . preg_replace('/^(.{2}).*(@.*)$/', '$1***$2', $to) . '）：' . $msg);
             // SMTP 550/551/553/554 类错误：邮箱不存在、域名不存在、收件人被拒绝
             if (preg_match('/(550|551|553|554|user not found|no such user|invalid recipient|mailbox not|does not exist|address rejected)/i', $msg)) {
                 return ['ok' => false, 'error' => 'invalid_email'];

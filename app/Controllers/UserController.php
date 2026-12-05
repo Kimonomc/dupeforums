@@ -728,7 +728,16 @@ class UserController extends Controller
 
         DB::begin();
         try {
-            DB::insert("INSERT INTO user_checkins (user_id, checkin_date, streak, iron_earned) VALUES (?, ?, ?, ?)", [$uid, $today, $streak, $reward]);
+            DB::insert("INSERT INTO user_checkins (user_id, checkin_date, streak, iron_earned, source) VALUES (?, ?, ?, ?, 'qq')", [$uid, $today, $streak, $reward]);
+            // 每日 QQ 签到名次额外奖励：第1 +50、第2 +30、第3 +20
+            $cid = (int)DB::scalar("SELECT id FROM user_checkins WHERE user_id=? AND checkin_date=?", [$uid, $today]);
+            $rank = (int)DB::scalar("SELECT COUNT(*) FROM user_checkins WHERE checkin_date=? AND source='qq' AND id<=?", [$today, $cid]);
+            $bonusMap = [1 => 50, 2 => 30, 3 => 20];
+            $bonus = $bonusMap[$rank] ?? 0;
+            if ($bonus > 0) {
+                $reward += $bonus;
+                DB::execute("UPDATE user_checkins SET iron_earned=? WHERE id=?", [$reward, $cid]);
+            }
             \App\Services\IronService::award($uid, $reward, 'checkin', \App\Core\__('be.0021'), false);
             DB::commit();
         } catch (\Throwable $e) {
@@ -742,6 +751,8 @@ class UserController extends Controller
             'username' => $user['username'],
             'streak' => $streak,
             'reward' => $reward,
+            'rank' => $rank,
+            'bonus' => $bonus,
             'balance' => $balance,
             'card' => $this->qqCard($user, $balance),
             'message' => \App\Core\__('be.0206', ['p0'=>$streak, 'p1'=>$reward])

@@ -256,6 +256,13 @@
         <item key="register_btn">Register</item>
         <item key="register_ip_rate_limit">Registration from this IP is too frequent, please try again later (max {n} accounts per hour)</item>
         <item key="register_success">Registration successful, welcome!</item>
+        <item key="req_username">Username</item>
+        <item key="req_email">Email</item>
+        <item key="req_email_code">Email code</item>
+        <item key="req_password">Password</item>
+        <item key="req_password2">Password confirmation</item>
+        <item key="req_captcha">Captcha</item>
+        <item key="req_complete">Please complete: </item>
         <item key="identifier_password_required">Username and password cannot be empty</item>
         <item key="rate_limit_minutes">Too many attempts, please try again in {n} minutes</item>
         <item key="account_locked_minutes">Account is temporarily locked, please try again in {n} minutes</item>

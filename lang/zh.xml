@@ -256,6 +256,13 @@
         <item key="register_btn">注册</item>
         <item key="register_ip_rate_limit">该 IP 注册过于频繁，请稍后再试（1 小时内最多 {n} 个账号）</item>
         <item key="register_success">注册成功，欢迎加入！</item>
+        <item key="req_username">用户名</item>
+        <item key="req_email">邮箱</item>
+        <item key="req_email_code">邮箱验证码</item>
+        <item key="req_password">密码</item>
+        <item key="req_password2">确认密码</item>
+        <item key="req_captcha">人机验证</item>
+        <item key="req_complete">请先完成：</item>
         <item key="identifier_password_required">用户名和密码不能为空</item>
         <item key="rate_limit_minutes">尝试过于频繁，请 {n} 分钟后再试</item>
         <item key="account_locked_minutes">账号已被临时锁定，请 {n} 分钟后再试</item>

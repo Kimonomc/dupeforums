@@ -37,7 +37,7 @@ $authQuery = $redirectTarget !== '' ? '?redirect=' . urlencode($redirectTarget) 
           <li class="steps__i on" data-n="1"><?= \App\Core\__('ui2.ui_d94f73ee') ?></li>
           <li class="steps__i" data-n="2"><?= \App\Core\__('ui2.ui_07d7a2f8') ?></li>
         </ol>
-        <form class="aform" method="post" action="<?= url('/register') ?>" data-start-step="<?= $startStep ?>">
+        <form class="aform" method="post" action="<?= url('/register') ?>" data-start-step="<?= $startStep ?>" data-lbl="<?= \App\Core\e(json_encode(['user'=>\App\Core\__('auth.req_username'),'mail'=>\App\Core\__('auth.req_email'),'code'=>\App\Core\__('auth.req_email_code'),'pwd'=>\App\Core\__('auth.req_password'),'pwd2'=>\App\Core\__('auth.req_password2'),'robot'=>\App\Core\__('auth.req_captcha'),'complete'=>\App\Core\__('auth.req_complete')], JSON_UNESCAPED_UNICODE)) ?>">
           <?= csrf_field() ?>
           <input type="hidden" name="reg_fp" id="reg-fp" value="" />
           <?php if ($redirectTarget !== ''): ?><input type="hidden" name="redirect" value="<?= e($redirectTarget) ?>" /><?php endif; ?>
@@ -84,8 +84,9 @@ $authQuery = $redirectTarget !== '' ? '?redirect=' . urlencode($redirectTarget) 
           <div class="astep__nav">
             <button class="btn btn--outline btn--lg" type="button" data-back<?= $startStep === 1 ? ' hidden' : '' ?>><?= \App\Core\__('ui2.ui_8e68d375') ?></button>
             <button class="btn btn--primary btn--lg" type="button" data-next<?= $startStep === 2 ? ' hidden' : '' ?>><?= \App\Core\__('ui2.ui_2e1bcf18') ?></button>
-            <button class="btn btn--primary btn--lg" type="submit" data-submit<?= $startStep === 2 ? '' : ' hidden' ?> disabled><?= \App\Core\__('ui2.ui_8ffd8ee4') ?></button>
+            <button class="btn btn--primary btn--lg" type="submit" data-submit<?= $startStep === 2 ? '' : ' hidden' ?>><?= \App\Core\__('ui2.ui_8ffd8ee4') ?></button>
           </div>
+          <p class="aerr" id="rg-submit-msg" style="display:none;margin:8px 0 0"></p>
         </form>
         <div class="authfoot"><?= \App\Core\__('ui2.ui_0c3562e4') ?><a href="<?= url('/login' . $authQuery) ?>"><?= \App\Core\__('auth.go_login') ?></a></div>
       </div>
@@ -153,9 +154,32 @@ View::pushScript(<<<'HTML'
   var cur   = parseInt(form.getAttribute('data-start-step'), 10) === 2 ? 2 : 1;
 
   function verified(){ return !!(robot && robot.classList.contains('is-ok')); }
-  function refresh(){
-    send.disabled = !(user.value.trim() !== '' && mail.value.trim() !== '' && code.value.trim() !== '' && pwd.value !== '' && pwd2.value !== '' && verified());
+  var submitMsg = document.getElementById('rg-submit-msg');
+  var LBL = JSON.parse(form.getAttribute('data-lbl') || '{}');
+  function missing(){
+    var m = [];
+    if (user.value.trim() === '') m.push(LBL.user);
+    if (mail.value.trim() === '') m.push(LBL.mail);
+    if (code.value.trim() === '') m.push(LBL.code);
+    if (pwd.value === '') m.push(LBL.pwd);
+    if (pwd2.value === '') m.push(LBL.pwd2);
+    if (!verified()) m.push(LBL.robot);
+    return m;
   }
+  function refresh(){
+    var m = missing();
+    send.classList.toggle('is-wait', m.length > 0);
+    send.style.opacity = m.length ? '.55' : '';
+    send.style.cursor = m.length ? 'not-allowed' : '';
+    send.dataset.missing = m.join(' / ');
+    if (m.length === 0 && submitMsg) submitMsg.style.display = 'none';
+  }
+  send.addEventListener('click', function(e){
+    if (send.classList.contains('is-wait')) {
+      e.preventDefault();
+      if (submitMsg) { submitMsg.textContent = (LBL.complete || '') + send.dataset.missing; submitMsg.style.display = 'block'; }
+    }
+  });
   function go(n){
     if (n === 2 && (user.value.trim() === '' || mail.value.trim() === '')) { return; }
     cur = Math.min(Math.max(n, 1), steps.length);

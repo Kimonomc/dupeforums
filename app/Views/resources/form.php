@@ -583,4 +583,4 @@ if (typeof tinymce !== 'undefined') {
     </form>
   </div>
 </section>
-<script src="/js/upload-progress.js?v=1"></script>
+<script src="/js/upload-progress.js?v=1" data-df-reexec="1"></script>

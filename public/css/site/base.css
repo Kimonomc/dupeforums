@@ -1045,3 +1045,11 @@ section{position:relative}
 @media (max-width:640px){
   .phero__facts{gap:14px}
 }
+
+/* 页脚字符词标画布：全站布局层元素 */
+.mast {
+  display: block;
+  width: 100%;
+  margin-top: clamp(32px, 6vw, 64px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .75));
+}

@@ -457,4 +457,4 @@ $buyCardContent = ob_get_clean();
   if(typeof window.dfOnLeave==='function'){window.dfOnLeave(function(){document.removeEventListener('click',onShareClick);});}
 })();
 </script>
-<script src="/js/upload-progress.js?v=1"></script>
+<script src="/js/upload-progress.js?v=1" data-df-reexec="1"></script>

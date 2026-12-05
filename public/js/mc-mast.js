@@ -3,6 +3,11 @@
    resolve into their event name at the gate, and one in five fails, waits on a closing gap and retries. */
 (() => {
   'use strict';
+  const L = [];
+  const on = (t, ev, fn, op) => { t['addEventListener'](ev, fn, op); L.push([t, ev, fn, op]); };
+  const ROS = [];
+  const IOS = [];
+  let mt = 0, mastRO = null;
   const root = document.documentElement;
   const css = getComputedStyle(root);
   const tok = (n, f) => css.getPropertyValue(n).trim() || f;
@@ -342,11 +347,11 @@
     };
     const onLeave = () => { pointer.tk = 0; };
     const onReduce = () => (reduce.matches ? still() : start());
-    hero.addEventListener('pointermove', onMove, { passive: true });
-    hero.addEventListener('pointerleave', onLeave);
+    on(hero, 'pointermove', onMove, { passive: true });
+    on(hero, 'pointerleave', onLeave);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); });
     io.observe(hero);
-    reduce.addEventListener('change', onReduce);
+    on(reduce, 'change', onReduce);
     let rz = 0;
     const ro = new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); if (reduce.matches || !running) still(); }); });
     ro.observe(hero);
@@ -393,7 +398,7 @@
     const go = rp.querySelector('[data-replay-go]'), log = rp.querySelector('.rp__log');
     const ms = [164, 201, 176, 188, 159];
     let n = 0;
-    go.addEventListener('click', () => {
+    on(go, 'click', () => {
       if (go.getAttribute('aria-busy') === 'true') return;
       go.setAttribute('aria-busy', 'true');
       const d = new Date(), p2 = (v) => String(v).padStart(2, '0');
@@ -412,7 +417,7 @@
       const b = chip.querySelector('.curl__copy'), say = chip.querySelector('.curl__say');
       if (!b) return;
       let t = 0;
-      b.addEventListener('click', async () => {
+      on(b, 'click', async () => {
         try { await navigator.clipboard.writeText(chip.dataset.copy); say.textContent = '已复制'; } catch { const r = document.createRange(); r.selectNodeContents(chip.querySelector('.curl__cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say.textContent = '已选中'; }
         chip.classList.add('is-done'); clearTimeout(t);
         t = setTimeout(() => { say.textContent = '复制'; chip.classList.remove('is-done'); }, 1800);
@@ -456,8 +461,8 @@
         mark(fig.dataset.on || 'amount');
       };
       const mark = (k) => { fig.dataset.on = k; fig.querySelectorAll('[data-k]').forEach((e) => e.classList.toggle('is-on', e.dataset.k === k)); };
-      fig.addEventListener('pointerover', (e) => { const t = e.target.closest('[data-k]'); if (t) mark(t.dataset.k); });
-      new ResizeObserver(draw).observe(panes);
+      on(fig, 'pointerover', (e) => { const t = e.target.closest('[data-k]'); if (t) mark(t.dataset.k); });
+      const ro = new ResizeObserver(draw); ro.observe(panes); ROS.push(ro);
       if (document.fonts) document.fonts.ready.then(draw);
     });
   }
@@ -465,6 +470,7 @@
   /* ---------- The delivery timeline plays its story once ---------- */
   function timeline() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.4 });
+    IOS.push(io);
     document.querySelectorAll('[data-tl]').forEach((t) => io.observe(t));
   }
 
@@ -583,8 +589,9 @@
     };
     const go = () => paint();
     if (document.fonts) document.fonts.load('600 100px "Familjen Grotesk"').then(go, go); else go();
-    let t = 0;
-    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(paint, 120); }).observe(cv.parentElement);
+    mastRO = new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(paint, 120); });
+    mastRO.observe(cv.parentElement);
+    ROS.push(mastRO);
   }
 
   heroField();
@@ -595,8 +602,16 @@
   const fontsReady = document.fonts ? document.fonts.load(`400 13.333px ${MONO}`, '┊⣿') : Promise.resolve();
   fontsReady.then(divider, divider);
   let dz = 0;
-  addEventListener('resize', () => { clearTimeout(dz); dz = setTimeout(divider, 150); });
+  on(window, 'resize', () => { clearTimeout(dz); dz = setTimeout(divider, 150); });
   mast();
+
+  /* PJAX 离页 teardown：摘监听、断观察器、清定时器，避免跨页累积 */
+  if (window.dfOnLeave) window.dfOnLeave(() => {
+    L.forEach(([t, e, f, o]) => t.removeEventListener(e, f, o));
+    clearTimeout(dz); clearTimeout(mt);
+    ROS.forEach((r) => r.disconnect());
+    IOS.forEach((i) => i.disconnect());
+  });
 })();
 
 

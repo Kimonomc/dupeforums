@@ -28,8 +28,7 @@ foreach ($categories as $c) {
 }
 
 // 首页专属：Minecraft 世界背景（每次刷新随机种子）与页脚字符 mast
-\App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-world.js')) . '"></script>');
-\App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-mast.js')) . '"></script>');
+\App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-world.js')) . '" data-df-reexec="1"></script>');
 ?>
   <canvas class="world" aria-hidden="true"></canvas>
   <!-- ===== Hero ===== -->

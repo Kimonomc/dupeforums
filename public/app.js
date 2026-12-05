@@ -727,7 +727,7 @@
       if (rawSrc) {
         var abs;
         try { abs = new URL(rawSrc, location.href).href; } catch (e) { abs = rawSrc; }
-        if (loadedSrc[abs]) { next(); return; }
+        if (loadedSrc[abs] && !orig.hasAttribute('data-df-reexec')) { next(); return; }
         loadedSrc[abs] = 1;
         s.src = abs;
         s.async = false;

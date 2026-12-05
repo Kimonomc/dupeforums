@@ -665,12 +665,6 @@ body.mc-home .socials a:hover {
   color: #fff;
   border-color: var(--mch-line-strong);
 }
-body.mc-home .mast {
-  display: block;
-  width: 100%;
-  margin-top: clamp(32px, 6vw, 64px);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .75));
-}
 
 /* ---------- 切角：左上 / 右下 ---------- */
 @supports (corner-shape: bevel) {

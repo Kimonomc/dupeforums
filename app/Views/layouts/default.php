@@ -144,6 +144,7 @@ if ($seoTitle && $seoTitle !== $appName) {
         })();
         </script>
 </head>
+<?php \App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-mast.js')) . '" data-df-reexec="1"></script>'); ?>
 <body class="<?= e($bodyClass) ?>" data-df-layout="site">
 
 
@@ -342,9 +343,7 @@ if ($seoTitle && $seoTitle !== $appName) {
       </div>
     </div>
 
-    <?php if (($layoutTemplate ?? '') === 'home/index'): ?>
     <canvas class="mast" aria-hidden="true"></canvas>
-    <?php endif; ?>
   </div>
 </footer>
 

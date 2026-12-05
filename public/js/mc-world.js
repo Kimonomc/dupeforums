@@ -847,7 +847,7 @@
   /* ——— scroll, at a depth per layer ——— */
   const depth = { clouds: 0.78, far: 0.55, mid: 0.82, ground: 1 };
   const p = { x: 0, y: 0, tx: 0, ty: 0 };
-  let sy = 0, drift = 0, raf = 0;
+  let sy = 0, drift = 0, raf = 0, bodyRO = null, clockTimer = 0;
 
   /* Only the slice the viewport can see is copied out of each baked layer. Blitting a
      1640 x 4700 image every frame is what made the pointer parallax stutter; a source
@@ -1068,7 +1068,8 @@
   let rz = 0, bz = 0;
   on(window, 'resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); draw(); }, 200); });
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { clearTimeout(bz); bz = setTimeout(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - docH) > 40) { build(); draw(); } }, 300); }).observe(document.body);
+    bodyRO = new ResizeObserver(() => { clearTimeout(bz); bz = setTimeout(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - docH) > 40) { build(); draw(); } }, 300); });
+    bodyRO.observe(document.body);
   }
   on(reduce, 'change', () => { p.tx = p.ty = 0; p.x = p.y = 0; draw(); });
 
@@ -1091,11 +1092,23 @@
     sy = window.scrollY || 0;
     draw();
     kick();
+    /* PJAX 回首页时布局/字体/移动端地址栏尚未稳定，首帧可能量到旧高度：
+       下一帧与字体就绪后各重建一次，保证画布不会留黑 */
+    requestAnimationFrame(() => { build(); draw(); kick(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); draw(); kick(); });
+    setTimeout(() => {
+      try {
+        const d = ctx.getImageData(0, 0, Math.min(64, cv.width), Math.min(64, cv.height)).data;
+        let lit = 0;
+        for (let i = 0; i < d.length; i += 40) { if (d[i] + d[i + 1] + d[i + 2] > 24) lit++; }
+        if (!lit) { build(); draw(); kick(); }
+      } catch (e) {}
+    }, 1200);
   });
 
   /* the clock keeps running: every minute the sun and moon move a little, and the rays
      are cast again so the shadows swing with them */
-  setInterval(() => {
+  clockTimer = setInterval(() => {
     const c = readClock();
     if (Math.abs(c.day - clock.day) > 0.008) {
       clock = c; skyKey = ''; bakeVis(); paintLight(); kick();
@@ -1106,7 +1119,9 @@
   if (window.dfOnLeave) window.dfOnLeave(() => {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    clearTimeout(rz);
+    clearTimeout(rz); clearTimeout(bz);
+    clearInterval(clockTimer);
+    if (bodyRO) bodyRO.disconnect();
     L.forEach(([t, e, f, o]) => t.removeEventListener(e, f, o));
     delete root.dataset.seed;
   });

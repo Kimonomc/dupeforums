@@ -14,7 +14,8 @@ use App\Services\SeoService;
 $currentUser = $currentUser ?? null;
 $flash = $flash ?? [];
 $appName = env('APP_NAME') ?: 'DupeForums';
-$bodyClass = trim(($bodyClass ?? '') . ($currentUser ? ' is-auth' : '') . ((($layoutTemplate ?? '') === 'home/index') ? ' mc-home' : ''));
+$__mcHour = (int)(new \DateTime('now', new \DateTimeZone('Asia/Shanghai')))->format('G');
+$bodyClass = trim(($bodyClass ?? '') . ($currentUser ? ' is-auth' : '') . ((($layoutTemplate ?? '') === 'home/index') ? ' mc-home' . (($__mcHour >= 6 && $__mcHour < 18) ? ' mc-day' : '') : ''));
 $currentLang = Lang::current();
 
 // 导航高亮：当前路径前缀匹配

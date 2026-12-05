@@ -91,6 +91,8 @@
     return { h, sunT, sunAlt, moonT, moonAlt, day, night: 1 - day };
   }
   clock = readClock();
+  const applyTheme = () => { document.body.classList.toggle('mc-day', clock.sunAlt > 0); };
+  applyTheme();
   const mixC = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 
@@ -1064,6 +1066,8 @@
     }, { passive: true });
   }
   on(window, 'scroll', () => { kick(); }, { passive: true });
+  on(window, 'focus', () => { clock = readClock(); applyTheme(); kick(); });
+  on(window, 'pageshow', () => { clock = readClock(); applyTheme(); kick(); });
 
   let rz = 0, bz = 0;
   on(window, 'resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); draw(); }, 200); });
@@ -1110,8 +1114,10 @@
      are cast again so the shadows swing with them */
   clockTimer = setInterval(() => {
     const c = readClock();
+    document.body.classList.toggle('mc-day', c.sunAlt > 0);
     if (Math.abs(c.day - clock.day) > 0.008) {
       clock = c; skyKey = ''; bakeVis(); paintLight(); kick();
+      applyTheme();
     }
   }, 60000);
 

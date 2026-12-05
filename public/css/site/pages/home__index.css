@@ -751,3 +751,219 @@ body.mc-home .socials a:hover {
   body.mc-home .th,
   body.mc-home .feat { transition: none; }
 }
+
+/* ============================================================
+   昼夜自动主题：mc-day 由服务端按小时初置、mc-world 按本地太阳时每分钟校准。
+   白天 = 浅色纸面 + 半透明白卡；夜晚 = 原有深色玻璃。仅覆盖颜色，布局不动。
+   ============================================================ */
+html:has(body.mc-home.mc-day) {
+  background: #edf0f2;
+  --mast-ink: oklch(22% 0.02 85);
+  --mast-ink-2: oklch(38% 0.02 85);
+  --mast-chip: rgba(255, 255, 255, .78);
+  --color-accent: oklch(45% 0.19 258);
+  --color-glyph-2: oklch(40% 0.07 136);
+  --color-glyph-3: oklch(46% 0.1 134);
+}
+body.mc-home.mc-day {
+  --mch-ink: oklch(20% 0.02 85);
+  --mch-paper: oklch(26% 0.02 85);
+  --mch-muted: oklch(40% 0.02 85);
+  --mch-dim: oklch(50% 0.02 85);
+  --mch-line: color-mix(in oklab, oklch(25% 0.02 85) 18%, transparent);
+  --mch-line-strong: color-mix(in oklab, oklch(25% 0.02 85) 36%, transparent);
+  --mch-card: color-mix(in oklab, oklch(99% 0.004 85) 78%, transparent);
+  --mch-card-strong: color-mix(in oklab, oklch(100% 0 0) 90%, transparent);
+  --mch-green: oklch(46% 0.15 140);
+  --mch-gold: oklch(50% 0.13 88);
+  --mch-blue: oklch(45% 0.18 258);
+  --mch-shadow-text: 0 1px 2px oklch(100% 0 0 / .9), 0 0 8px oklch(100% 0 0 / .85), 0 2px 28px oklch(100% 0 0 / .6);
+  --mast-ink: oklch(22% 0.02 85);
+  --mast-ink-2: oklch(38% 0.02 85);
+  --mast-chip: rgba(255, 255, 255, .78);
+}
+body.mc-home.mc-day .df-ticker {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 72%, transparent);
+  color: oklch(30% 0.02 85);
+}
+body.mc-home.mc-day .nav { background: color-mix(in oklab, oklch(99% 0.004 85) 66%, transparent); }
+body.mc-home.mc-day .nav.is-stuck { background: color-mix(in oklab, oklch(99% 0.004 85) 86%, transparent) !important; }
+body.mc-home.mc-day .brand__t em { color: oklch(45% 0.02 85); }
+body.mc-home.mc-day .nav__links a { color: oklch(28% 0.02 85); text-shadow: 0 1px 2px oklch(100% 0 0 / .8); }
+body.mc-home.mc-day .nav__links a:hover,
+body.mc-home.mc-day .nav__links a.is-on {
+  background: color-mix(in oklab, oklch(25% 0.02 85) 10%, transparent);
+  color: oklch(15% 0.02 85);
+}
+body.mc-home.mc-day .iconbtn,
+body.mc-home.mc-day .langpill,
+body.mc-home.mc-day .userchip,
+body.mc-home.mc-day .burger {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 70%, transparent);
+  color: oklch(25% 0.02 85);
+}
+body.mc-home.mc-day .iconbtn:hover,
+body.mc-home.mc-day .langpill:hover,
+body.mc-home.mc-day .userchip:hover,
+body.mc-home.mc-day .burger:hover {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 92%, transparent);
+  color: oklch(12% 0.02 85);
+}
+body.mc-home.mc-day .iconbtn .dot { border-color: #f4f1ea; }
+body.mc-home.mc-day .btn {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 78%, transparent);
+  box-shadow: 0 3px 0 0 oklch(70% 0.02 85 / .55), inset 0 1px 0 oklch(100% 0 0 / .7);
+}
+body.mc-home.mc-day .btn:hover {
+  background: color-mix(in oklab, oklch(100% 0 0) 92%, transparent);
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 45%, transparent);
+  box-shadow: 0 4px 0 0 oklch(70% 0.02 85 / .55), inset 0 1px 0 oklch(100% 0 0 / .8);
+}
+body.mc-home.mc-day .btn:active { box-shadow: inset 0 1px 2px oklch(40% 0.02 85 / .35); }
+body.mc-home.mc-day .btn--outline { background: color-mix(in oklab, oklch(99% 0.004 85) 60%, transparent); }
+body.mc-home.mc-day .btn--outline:hover {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 88%, transparent);
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 45%, transparent);
+  color: oklch(12% 0.02 85);
+}
+body.mc-home.mc-day .btn--ink { background: oklch(22% 0.02 85); color: oklch(97% 0.01 85); }
+body.mc-home.mc-day .btn--ink:hover { background: oklch(12% 0.02 85); }
+body.mc-home.mc-day .eyebrow { color: oklch(35% 0.02 85); }
+body.mc-home.mc-day .hero h1 .hl { color: oklch(48% 0.16 135); }
+body.mc-home.mc-day .hero .lede {
+  color: oklch(24% 0.02 85);
+  text-shadow: 0 0 1px oklch(100% 0 0), 0 1px 3px oklch(100% 0 0 / .9), 0 0 18px oklch(100% 0 0 / .8);
+}
+body.mc-home.mc-day .hero .lede b { color: oklch(12% 0.02 85); }
+body.mc-home.mc-day .hero__stats > div {
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 22%, transparent);
+  background: color-mix(in oklab, oklch(99% 0.004 85) 72%, transparent);
+}
+body.mc-home.mc-day .hero__stats span { color: oklch(45% 0.02 85); }
+body.mc-home.mc-day .sechead p {
+  color: oklch(35% 0.02 85);
+  text-shadow: 0 1px 2px oklch(100% 0 0 / .85), 0 0 12px oklch(100% 0 0 / .7);
+}
+body.mc-home.mc-day .sechead .more {
+  border-bottom-color: color-mix(in oklab, oklch(25% 0.02 85) 40%, transparent);
+  color: oklch(25% 0.02 85);
+}
+body.mc-home.mc-day .sechead .more:hover { color: oklch(10% 0.02 85); border-color: oklch(10% 0.02 85); }
+body.mc-home.mc-day .cat__ico,
+body.mc-home.mc-day .cat--hero .cat__ico {
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 16%, transparent);
+  background: oklch(96% 0.01 85 / .7);
+}
+body.mc-home.mc-day .cat__n { text-shadow: 0 1px 2px oklch(100% 0 0 / .8); }
+body.mc-home.mc-day .cat .tag,
+body.mc-home.mc-day .cat--hero .tag {
+  border-color: rgba(20, 20, 20, .18);
+  background: rgba(20, 20, 20, .08);
+  color: oklch(25% 0.02 85);
+}
+body.mc-home.mc-day .cat__d,
+body.mc-home.mc-day .cat--hero .cat__d { color: oklch(42% 0.015 85); }
+body.mc-home.mc-day .cat__f,
+body.mc-home.mc-day .cat--hero .cat__f { border-top-color: color-mix(in oklab, oklch(25% 0.02 85) 14%, transparent); }
+body.mc-home.mc-day .cat__f span,
+body.mc-home.mc-day .cat--hero .cat__f span { color: oklch(48% 0.018 85); }
+body.mc-home.mc-day .cat--empty .cat__f b { color: oklch(45% 0.015 85); }
+body.mc-home.mc-day .rc__cover { background: oklch(88% 0.01 85); }
+body.mc-home.mc-day .rc__cover::after {
+  background: linear-gradient(180deg, oklch(100% 0 0 / .05), oklch(96% 0.01 85 / .35) 62%, oklch(96% 0.01 85 / .75));
+}
+body.mc-home.mc-day .rc__price { background: oklch(99% 0.004 85 / .88); color: oklch(20% 0.02 85); }
+body.mc-home.mc-day .rc__price.iron { background: rgba(226, 232, 240, .92); }
+body.mc-home.mc-day .rc__price.free { background: rgba(214, 240, 222, .92); }
+body.mc-home.mc-day .rc__t { text-shadow: 0 1px 2px oklch(100% 0 0 / .8); }
+body.mc-home.mc-day .rc__d { color: oklch(42% 0.015 85); }
+body.mc-home.mc-day .rc__meta .tag,
+body.mc-home.mc-day .rc .tag,
+body.mc-home.mc-day .rres .tag {
+  border-color: rgba(20, 20, 20, .16);
+  background: rgba(20, 20, 20, .07);
+  color: oklch(30% 0.02 85);
+}
+body.mc-home.mc-day .rc .ver,
+body.mc-home.mc-day .rres .ver { color: oklch(45% 0.08 250); }
+body.mc-home.mc-day .rc__f {
+  border-top-color: color-mix(in oklab, oklch(25% 0.02 85) 14%, transparent);
+  color: oklch(42% 0.015 85);
+}
+body.mc-home.mc-day .rc__au { color: oklch(32% 0.014 85); }
+body.mc-home.mc-day .rc__au .av { background: rgba(20, 20, 20, .1); color: oklch(25% 0.012 85); }
+body.mc-home.mc-day .rc__ph { background: oklch(92% 0.01 85 / .7); }
+body.mc-home.mc-day .rcover {
+  border-right-color: color-mix(in oklab, oklch(25% 0.02 85) 14%, transparent);
+  background: oklch(88% 0.01 85);
+}
+body.mc-home.mc-day .rres__t b { text-shadow: 0 1px 2px oklch(100% 0 0 / .8); }
+body.mc-home.mc-day .rres__t em { color: oklch(42% 0.015 85); }
+body.mc-home.mc-day .rmeta span { color: oklch(50% 0.02 85); }
+body.mc-home.mc-day .pill.gold {
+  border-color: rgba(160, 120, 20, .35);
+  background: rgba(250, 236, 190, .75);
+  color: oklch(42% 0.12 88);
+}
+body.mc-home.mc-day .pill.iron {
+  border-color: rgba(20, 20, 20, .2);
+  background: rgba(226, 232, 240, .8);
+  color: oklch(28% 0.02 250);
+}
+body.mc-home.mc-day .pill.free {
+  border-color: rgba(30, 120, 70, .35);
+  background: rgba(214, 240, 222, .8);
+  color: oklch(38% 0.12 150);
+}
+body.mc-home.mc-day .ract .btn {
+  background: color-mix(in oklab, oklch(99% 0.004 85) 78%, transparent);
+  box-shadow: 0 2px 0 0 oklch(70% 0.02 85 / .5);
+}
+body.mc-home.mc-day .th__board { color: oklch(45% 0.015 85); }
+body.mc-home.mc-day .th h3 { text-shadow: 0 1px 2px oklch(100% 0 0 / .8); }
+body.mc-home.mc-day .th p { color: oklch(42% 0.015 85); }
+body.mc-home.mc-day .th__f {
+  border-top-color: color-mix(in oklab, oklch(25% 0.02 85) 14%, transparent);
+  color: oklch(48% 0.02 85);
+}
+body.mc-home.mc-day .th .tag--hot {
+  border-color: rgba(180, 80, 40, .35);
+  background: rgba(255, 224, 208, .8);
+  color: oklch(42% 0.14 40);
+}
+body.mc-home.mc-day .feat__i {
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 16%, transparent);
+  background: oklch(96% 0.01 85 / .7);
+}
+body.mc-home.mc-day .feat p { color: oklch(42% 0.015 85); }
+body.mc-home.mc-day .cta p { color: oklch(35% 0.014 85); }
+body.mc-home.mc-day .cta .eyebrow { color: oklch(35% 0.02 85); }
+body.mc-home.mc-day .cta .btn--outline { background: color-mix(in oklab, oklch(99% 0.004 85) 70%, transparent); }
+body.mc-home.mc-day .cta .btn--ink { background: oklch(22% 0.02 85); color: oklch(97% 0.01 85); }
+body.mc-home.mc-day .foot { background: color-mix(in oklab, oklch(99% 0.004 85) 72%, transparent); }
+body.mc-home.mc-day .foot .brand__t em { color: oklch(45% 0.02 85); }
+body.mc-home.mc-day .foot__brand p { color: oklch(38% 0.014 85); }
+body.mc-home.mc-day .foot h4 { color: oklch(40% 0.02 85); }
+body.mc-home.mc-day .foot ul a { color: oklch(32% 0.014 85); }
+body.mc-home.mc-day .foot ul a:hover { color: oklch(10% 0.014 85); }
+body.mc-home.mc-day .foot__note {
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 16%, transparent);
+  background: color-mix(in oklab, oklch(99% 0.004 85) 70%, transparent);
+  color: oklch(38% 0.014 85);
+}
+body.mc-home.mc-day .foot__bar {
+  border-top-color: color-mix(in oklab, oklch(25% 0.02 85) 16%, transparent);
+  color: oklch(48% 0.018 85);
+}
+body.mc-home.mc-day .foot__bar a { color: oklch(28% 0.012 85); }
+body.mc-home.mc-day .socials a {
+  border-color: color-mix(in oklab, oklch(25% 0.02 85) 22%, transparent);
+  color: oklch(30% 0.012 85);
+}
+body.mc-home.mc-day .socials a:hover {
+  background: color-mix(in oklab, oklch(25% 0.02 85) 10%, transparent);
+  color: oklch(10% 0.012 85);
+}
+@media (max-width: 620px) {
+  body.mc-home.mc-day .rcover { border-bottom-color: color-mix(in oklab, oklch(25% 0.02 85) 14%, transparent); }
+}

@@ -842,6 +842,7 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    frostCv = null;
 
     bakeClouds(); bakeRidge(); bakeHills(); bakeGround();
   }
@@ -868,22 +869,130 @@
   }
 
   let skyCv = null, skyKey = '';
+  /* ---- 随机天气：晴 / 雨 / 雷暴 / 雪 / 风 / 霜 ----
+     调度器每 2-5 分钟换一种天气，强度约 4s 渐变；粒子走像素风与方块贴图一致。
+     云速、天空压暗、星月遮罩随天气联动；雷暴带闪电与全屏闪光。 */
+  let wKind = 'clear', wUntil = performance.now() + 45000 + Math.random() * 60000;
+  let wOver = 0, wRain = 0, wSnow = 0, wWind = 0, wFrost = 0;
+  let flash = 0, boltPts = null, boltUntil = 0, nextBolt = 0, dbgTimer = 0;
+  let frostCv = null;
+  const drops = [], flakes = [], gusts = [];
+  const W_TABLE = [['clear', 40], ['rain', 16], ['snow', 12], ['wind', 12], ['frost', 10], ['storm', 10]];
+  function pickWeather(now) {
+    let total = 0; for (const w of W_TABLE) total += w[1];
+    let r = Math.random() * total;
+    for (const w of W_TABLE) { r -= w[1]; if (r <= 0) { wKind = w[0]; break; } }
+    wUntil = now + (120 + Math.random() * 180) * 1000;
+    nextBolt = now + 3000 + Math.random() * 9000;
+  }
+  function wTargets() {
+    switch (wKind) {
+      case 'rain': return [0.55, 1, 0, 0.25, 0];
+      case 'storm': return [0.82, 1.35, 0, 0.6, 0];
+      case 'snow': return [0.38, 0, 1, 0.15, 0.12];
+      case 'wind': return [0.16, 0, 0, 1, 0];
+      case 'frost': return [0.26, 0, 0.12, 0.2, 1];
+      default: return [0, 0, 0, 0.08, 0];
+    }
+  }
+  function updateWeather(dt, now) {
+    if (now > wUntil) pickWeather(now);
+    const t = wTargets(), r = Math.min(1, dt / 4);
+    wOver += (t[0] - wOver) * r; wRain += (t[1] - wRain) * r; wSnow += (t[2] - wSnow) * r;
+    wWind += (t[3] - wWind) * r; wFrost += (t[4] - wFrost) * r;
+    if (reduce.matches) { flash = 0; return; }
+    const nD = gyro ? 70 : 130, nF = gyro ? 60 : 110, nG = gyro ? 14 : 26;
+    while (drops.length < nD) drops.push({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 14, s: 520 + Math.random() * 260 });
+    while (flakes.length < nF) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 40 + Math.random() * 50, ph: Math.random() * 6.28, sw: 12 + Math.random() * 18 });
+    while (gusts.length < nG) gusts.push({ x: Math.random() * W, y: Math.random() * H, l: 30 + Math.random() * 60, s: 300 + Math.random() * 300, a: 0.10 + Math.random() * 0.12 });
+    const wx = 60 + 240 * wWind;
+    if (wRain > 0.02) for (const d of drops) { d.y += d.s * dt * (0.7 + 0.5 * wRain); d.x += wx * dt; if (d.y > H + 20) { d.y = -20; d.x = Math.random() * W; } if (d.x > W + 20) d.x -= W + 40; }
+    if (wSnow > 0.02) for (const f of flakes) { f.y += f.s * dt; f.x += Math.sin(now * 0.001 + f.ph) * f.sw * dt + (20 + 160 * wWind) * dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (f.x > W + 4) f.x -= W + 8; }
+    if (wWind > 0.02) for (const g of gusts) { g.x += g.s * dt * (0.5 + wWind); g.y += Math.sin(now * 0.0013 + g.l) * 14 * dt; if (g.x > W + g.l) { g.x = -g.l; g.y = Math.random() * H; } }
+    if (wRain > 0.9 && now > nextBolt) {
+      flash = 1; boltUntil = now + 150; nextBolt = now + 6000 + Math.random() * 14000;
+      boltPts = []; let bx = W * (0.15 + Math.random() * 0.7), by = 0; boltPts.push([bx, by]);
+      while (by < hor * 0.9) { by += 24 + Math.random() * 40; bx += (Math.random() - 0.5) * 60; boltPts.push([bx, by]); }
+    }
+    flash *= Math.exp(-dt * 5);
+  }
+  function drawWeather() {
+    if (wOver > 0.01) { ctx.fillStyle = 'rgba(6, 8, 14, ' + (0.16 * wOver).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+    if (wFrost > 0.02) {
+      if (!frostCv) {
+        frostCv = make(W, H); const f = frostCv.getContext('2d');
+        const g = f.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.max(W, H) * 0.72);
+        g.addColorStop(0, 'rgba(214, 232, 255, 0)'); g.addColorStop(1, 'rgba(214, 232, 255, 0.55)');
+        f.fillStyle = g; f.fillRect(0, 0, W, H);
+        const fr = rand(0x1ce); f.fillStyle = 'rgba(240, 248, 255, 0.5)';
+        for (let i = 0; i < 90; i++) {
+          const edge = fr() < 0.5;
+          const x = edge ? (fr() < 0.5 ? fr() * W * 0.12 : W - fr() * W * 0.12) : fr() * W;
+          const y = edge ? fr() * H : (fr() < 0.5 ? fr() * H * 0.12 : H - fr() * H * 0.12);
+          f.fillRect(x | 0, y | 0, 1, 1);
+        }
+      }
+      ctx.globalAlpha = Math.min(1, wFrost) * 0.85; ctx.drawImage(frostCv, 0, 0); ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(190, 220, 255, ' + (0.05 * wFrost).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H);
+    }
+    if (reduce.matches) return;
+    if (wWind > 0.02) {
+      ctx.strokeStyle = 'rgba(224, 232, 242, 0.5)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (const g of gusts) { ctx.moveTo(g.x, g.y); ctx.quadraticCurveTo(g.x + g.l / 2, g.y - 3, g.x + g.l, g.y); }
+      ctx.globalAlpha = wWind * 0.5; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (wRain > 0.02) {
+      ctx.strokeStyle = 'rgba(190, 210, 235, 0.4)'; ctx.lineWidth = 1; ctx.beginPath();
+      const sk = 4 + 10 * wWind;
+      for (const d of drops) { ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - sk, d.y - d.l); }
+      ctx.globalAlpha = Math.min(1, wRain); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (wSnow > 0.02) {
+      ctx.fillStyle = 'rgba(245, 250, 255, 0.85)'; ctx.globalAlpha = Math.min(1, wSnow);
+      for (const f of flakes) ctx.fillRect(f.x | 0, f.y | 0, f.r, f.r);
+      ctx.globalAlpha = 1;
+    }
+    if (boltPts && performance.now() < boltUntil) {
+      ctx.strokeStyle = 'rgba(240, 246, 255, 0.28)'; ctx.lineWidth = 5; ctx.beginPath();
+      boltPts.forEach((pt, i) => i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1])); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    if (flash > 0.02) { ctx.fillStyle = 'rgba(240, 246, 255, ' + (flash * 0.5).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+  }
+  const wActive = () => (wRain + wSnow + wWind + wFrost + flash) > 0.02;
+  /* 仅 ?wdebug 时暴露调试柄，便于验收各天气 */
+  if (location.search.indexOf('wdebug') > -1) {
+    const dbgEl = document.documentElement;
+    const api = {
+      get kind() { return wKind; },
+      get level() { return [wOver, wRain, wSnow, wWind, wFrost].map((v) => +v.toFixed(2)); },
+      set(k) { wKind = k; wUntil = performance.now() + 60000; nextBolt = performance.now() + 1500; },
+    };
+    window.__mcw = api;
+    /* DOM 桥：自动化沙箱与页面主世界隔离，经 dataset 收发调试指令 */
+    dbgTimer = setInterval(() => {
+      const cmd = dbgEl.dataset.mcwCmd;
+      if (cmd) { delete dbgEl.dataset.mcwCmd; api.set(cmd); }
+      dbgEl.dataset.mcw = wKind + ':' + [wOver, wRain, wSnow, wWind, wFrost].map((v) => v.toFixed(2)).join(',');
+    }, 400);
+  }
+
   function bakeSky() {
     skyCv = skyCv || make(1, 1);
     skyCv.width = W; skyCv.height = H;
     const s = skyCv.getContext('2d');
     const n = clock.night;
     const dusk = Math.max(0, 1 - Math.abs(clock.sunAlt) / 0.42) * (1 - n * 0.5);
-    const top = css(mixC(DAY[0], NIGHT[0], n));
-    const mid = css(mixC(mixC(DAY[1], NIGHT[1], n), DUSK, dusk * 0.62));
-    const low = css(mixC(mixC(DAY[2], NIGHT[2], n), DUSK, dusk * 0.92));
+    const top = css(mixC(mixC(DAY[0], NIGHT[0], n), [96, 102, 114], wOver * 0.5));
+    const mid = css(mixC(mixC(mixC(DAY[1], NIGHT[1], n), DUSK, dusk * 0.62), [88, 94, 106], wOver * 0.5));
+    const low = css(mixC(mixC(mixC(DAY[2], NIGHT[2], n), DUSK, dusk * 0.92), [80, 86, 98], wOver * 0.45));
     const g = s.createLinearGradient(0, -hor * 0.12, 0, hor + H * 0.1);
     g.addColorStop(0, top); g.addColorStop(0.55, mid); g.addColorStop(1, low);
     s.fillStyle = low; s.fillRect(0, 0, W, H);
     s.fillStyle = g; s.fillRect(0, 0, W, H);
     if (n > 0.15) {
       const sr = rand(0x5701 + W);
-      s.fillStyle = `rgba(235, 242, 255, ${(0.85 * n).toFixed(3)})`;
+      s.fillStyle = `rgba(235, 242, 255, ${(0.85 * n * (1 - wOver * 0.92)).toFixed(3)})`;
       for (let i = 0; i < 110; i++) {
         const x = Math.round(sr() * W), y = Math.round(sr() * hor * 0.92);
         const d = sr() < 0.15 ? 2 : 1;
@@ -893,17 +1002,24 @@
   }
 
   function draw(dt) {
-    const key = W + '/' + H + '/' + hor + '/' + clock.day.toFixed(2);
+    const key = W + '/' + H + '/' + hor + '/' + clock.day.toFixed(2) + '/' + (Math.round(wOver * 20) / 20);
     if (key !== skyKey) { bakeSky(); skyKey = key; }
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(skyCv, 0, 0);
+    if (wOver > 0.01) { ctx.fillStyle = 'rgba(9, 12, 21, ' + (0.30 * wOver).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
 
-    if (!reduce.matches) drift = (drift + (dt || 0.016) * 3.6) % LW;
+    if (!reduce.matches) drift = (drift + (dt || 0.016) * 3.6 * (1 + 2.2 * wWind + 0.5 * wRain)) % LW;
     const cx = Math.round(-M - drift + p.x * 12), cy = Math.round(-sy * depth.clouds);
     if (cy + cloudH > 0 && cy < H) {
       ctx.globalAlpha = 1 - 0.55 * clock.night;   /* the far layers sink into the night sky */
       slice(clouds, cx, cy, 1);
       slice(clouds, cx + LW, cy, 1);
+      ctx.globalAlpha = 1;
+    }
+    if (wOver > 0.02) {
+      ctx.globalAlpha = wOver * 0.5;
+      slice(clouds, Math.round(-M - drift * 0.62 + p.x * 12), cy - 40, 1);
+      slice(clouds, Math.round(-M - drift * 0.62 + p.x * 12) + LW, cy - 40, 1);
       ctx.globalAlpha = 1;
     }
     ctx.globalAlpha = 1 - 0.42 * clock.night;
@@ -954,6 +1070,7 @@
       }
     }
     celestial(gsy);
+    drawWeather();
   }
 
   /* the sun and the moon, at the height the clock says; the ground in front hides them */
@@ -1003,8 +1120,9 @@
     sy += (target - sy) * (reduce.matches ? 1 : Math.min(1, dt * 14));
     if (Math.abs(target - sy) < 0.4) sy = target;
 
+    updateWeather(dt, now);
     const moving = Math.abs(p.tx - p.x) > 0.002 || Math.abs(p.ty - p.y) > 0.002 || Math.abs(target - sy) > 0.4;
-    if (moving || now - lastDraw > 90) { draw(dt); lastDraw = now; }
+    if (moving || now - lastDraw > 90 || wActive()) { draw(dt); lastDraw = now; }
     raf = requestAnimationFrame(frame);
   }
 
@@ -1126,7 +1244,7 @@
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     clearTimeout(rz); clearTimeout(bz);
-    clearInterval(clockTimer);
+    clearInterval(clockTimer); clearInterval(dbgTimer);
     if (bodyRO) bodyRO.disconnect();
     L.forEach(([t, e, f, o]) => t.removeEventListener(e, f, o));
     delete root.dataset.seed;

@@ -916,7 +916,19 @@
     }
     flash *= Math.exp(-dt * 5);
   }
-  function drawWeather() {
+  function drawWeather(gx, gsy) {
+    /* 风霜雨雪只落在地表以上：按每列地表高度裁出天空区域，地下洞穴不受影响 */
+    let clip = null;
+    if (colSurf.length) {
+      clip = new Path2D(); clip.moveTo(0, 0);
+      const step = PX * 4;
+      for (let x = 0; x <= W + step; x += step) {
+        const i = Math.max(0, Math.min(colSurf.length - 1, Math.floor((x - gx + M) / PX)));
+        clip.lineTo(x, Math.max(-4, colSurf[i] + gsy));
+      }
+      clip.lineTo(W, 0); clip.closePath();
+    }
+    ctx.save(); if (clip) ctx.clip(clip);
     if (wOver > 0.01) { ctx.fillStyle = 'rgba(6, 8, 14, ' + (0.16 * wOver).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
     if (wFrost > 0.02) {
       if (!frostCv) {
@@ -958,6 +970,7 @@
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 2; ctx.stroke();
     }
     if (flash > 0.02) { ctx.fillStyle = 'rgba(240, 246, 255, ' + (flash * 0.5).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
   }
   const wActive = () => (wRain + wSnow + wWind + wFrost + flash) > 0.02;
   /* 仅 ?wdebug 时暴露调试柄，便于验收各天气 */
@@ -1070,7 +1083,7 @@
       }
     }
     celestial(gsy);
-    drawWeather();
+    drawWeather(gx, gsy);
   }
 
   /* the sun and the moon, at the height the clock says; the ground in front hides them */

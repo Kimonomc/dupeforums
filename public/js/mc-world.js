@@ -15,6 +15,8 @@
   const cv = document.querySelector('.world');
   if (!cv) return;
   const ctx = cv.getContext('2d');
+  const L = [];
+  const on = (t, ev, fn, op) => { t['addEventListener'](ev, fn, op); L.push([t, ev, fn, op]); };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const param = new URLSearchParams(location.search).get('seed');
@@ -1034,7 +1036,7 @@
     const bind = () => {
       if (bound) return;
       bound = true;
-      addEventListener('deviceorientation', onOrient, { passive: true });
+      on(window, 'deviceorientation', onOrient, { passive: true });
     };
     const needsPerm = typeof DeviceOrientationEvent !== 'undefined'
       && typeof DeviceOrientationEvent.requestPermission === 'function';
@@ -1049,26 +1051,26 @@
     };
     if (needsPerm) {
       /* iOS 13+ 等浏览器必须在用户手势内申请陀螺仪权限 */
-      addEventListener('touchstart', ask, { once: true, passive: true });
-      addEventListener('click', ask, { once: true });
+      on(window, 'touchstart', ask, { once: true, passive: true });
+      on(window, 'click', ask, { once: true });
     } else {
       bind();
     }
   } else {
-    addEventListener('pointermove', (e) => {
+    on(window, 'pointermove', (e) => {
       p.tx = (e.clientX / window.innerWidth - 0.5) * -2;
       p.ty = (e.clientY / window.innerHeight - 0.5) * -2;
       kick();
     }, { passive: true });
   }
-  addEventListener('scroll', () => { kick(); }, { passive: true });
+  on(window, 'scroll', () => { kick(); }, { passive: true });
 
   let rz = 0, bz = 0;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); draw(); }, 200); });
+  on(window, 'resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); draw(); }, 200); });
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => { clearTimeout(bz); bz = setTimeout(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - docH) > 40) { build(); draw(); } }, 300); }).observe(document.body);
   }
-  reduce.addEventListener('change', () => { p.tx = p.ty = 0; p.x = p.y = 0; draw(); });
+  on(reduce, 'change', () => { p.tx = p.ty = 0; p.x = p.y = 0; draw(); });
 
   function loadCelestial() {
     const one = (src) => new Promise((res) => {
@@ -1099,6 +1101,15 @@
       clock = c; skyKey = ''; bakeVis(); paintLight(); kick();
     }
   }, 60000);
+
+  /* PJAX 离页 teardown：停循环、摘监听、清种子，避免背景被带到其它页面 */
+  if (window.dfOnLeave) window.dfOnLeave(() => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    clearTimeout(rz);
+    L.forEach(([t, e, f, o]) => t.removeEventListener(e, f, o));
+    delete root.dataset.seed;
+  });
 })();
 
 

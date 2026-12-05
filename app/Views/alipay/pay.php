@@ -48,7 +48,7 @@ function checkStatus(silent) {
             clearInterval(pollTimer);
             clearInterval(timer);
             document.getElementById('statusBox').innerHTML = '<p style="margin:0;color:var(--mint);font-size:1rem;font-weight:600">' + PAYMSG.paySuccess + '</p><p style="margin:4px 0 0;font-size:.8rem;color:var(--dim)">' + PAYMSG.arrived.replace('{n}', data.amount_gold) + '</p>';
-            setTimeout(function() { window.location.href = WALLET_URL; }, 2000);
+            setTimeout(function() { if (window.dfGo) window.dfGo(WALLET_URL); else window.location.href = WALLET_URL; }, 2000);
         } else if (!silent) {
             alert(PAYMSG.notPaid);
         }

@@ -847,6 +847,8 @@
 
   /* 供既有「结果区局部刷新」在拿不到结果容器时转交过来 */
   window.dfNavigate = function (u) { navigate(u, { push: true }); };
+  /* 程序化站内跳转统一走 PJAX，拿不到时兜底整页 */
+  window.dfGo = function (u) { if (window.dfNavigate) window.dfNavigate(u); else location.href = u; };
 
   function navigate(url, opts) {
     opts = opts || {};

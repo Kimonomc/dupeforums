@@ -146,9 +146,6 @@ if ($seoTitle && $seoTitle !== $appName) {
 </head>
 <body class="<?= e($bodyClass) ?>" data-df-layout="site">
 
-<?php if (($layoutTemplate ?? '') === 'home/index'): ?>
-<canvas class="world" aria-hidden="true"></canvas>
-<?php endif; ?>
 
 <!-- ===== 顶部 QQ 群公告 ===== -->
 <a class="df-ticker" id="df-ticker" href="https://qm.qq.com/q/TOGLCZG1WO" aria-label="<?= \App\Core\e(\App\Core\__('ui2.ui_696075b6')) ?>">

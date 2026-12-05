@@ -335,16 +335,30 @@
       root.classList.add('has-field');
       if (reduce.matches) still(); else { draw(clock); start(); }
     }
-    hero.addEventListener('pointermove', (e) => {
+    const onMove = (e) => {
       const r = cv.getBoundingClientRect();
       pointer.tx = e.clientX - r.left; pointer.ty = e.clientY - r.top; pointer.tk = 1;
       if (pointer.x < -1000) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { pointer.tk = 0; });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); }).observe(hero);
-    reduce.addEventListener('change', () => (reduce.matches ? still() : start()));
+    };
+    const onLeave = () => { pointer.tk = 0; };
+    const onReduce = () => (reduce.matches ? still() : start());
+    hero.addEventListener('pointermove', onMove, { passive: true });
+    hero.addEventListener('pointerleave', onLeave);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); });
+    io.observe(hero);
+    reduce.addEventListener('change', onReduce);
     let rz = 0;
-    new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); if (reduce.matches || !running) still(); }); }).observe(hero);
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); if (reduce.matches || !running) still(); }); });
+    ro.observe(hero);
+    if (window.dfOnLeave) window.dfOnLeave(() => {
+      stop();
+      cancelAnimationFrame(rz);
+      io.disconnect(); ro.disconnect();
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+      reduce.removeEventListener('change', onReduce);
+      root.classList.remove('has-field');
+    });
     const fonts = document.fonts ? Promise.race([document.fonts.load(`400 13.333px ${MONO}`, '┊⣿').then(() => document.fonts.ready), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
     fonts.then(boot);
   }

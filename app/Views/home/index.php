@@ -31,6 +31,7 @@ foreach ($categories as $c) {
 \App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-world.js')) . '"></script>');
 \App\Core\View::pushScript('<script src="' . e(asset_ver('js/mc-mast.js')) . '"></script>');
 ?>
+  <canvas class="world" aria-hidden="true"></canvas>
   <!-- ===== Hero ===== -->
   <section class="hero">
     <div class="hero__bg" aria-hidden="true">

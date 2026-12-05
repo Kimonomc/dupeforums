@@ -1,0 +1,11 @@
+/* 页面级样式：admin/disputes.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-i-b{background:var(--brand-soft);color:var(--brand)}
+.vf-i-g{background:var(--mint-soft);color:var(--mint)}
+.vf-i-d{background:var(--gold-soft);color:var(--gold)}
+.vf-i-h{background:var(--hot-soft);color:var(--hot)}
+.vf-col{display:grid;gap:3px;min-width:0}
+.vf-id{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--ink-2);overflow-wrap:anywhere}
+.vf-sub{font-style:normal;font-family:var(--font-mono);font-size:.68rem;color:var(--faint)}
+.vf-bs{font-size:.84rem;color:var(--dim);min-width:0;overflow-wrap:anywhere;line-height:1.4}

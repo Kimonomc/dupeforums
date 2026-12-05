@@ -1,0 +1,7 @@
+/* 页面级样式：admin/recharge_codes.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-cols-left{grid-template-columns:minmax(0,.62fr) minmax(0,1.4fr)}
+.vf-code{display:flex;align-items:center;gap:8px;min-width:0}
+.vf-code .num{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1200px){.vf-cols-left{grid-template-columns:1fr}}

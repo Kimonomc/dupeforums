@@ -1,0 +1,15 @@
+/* 页面级样式：home/ranks.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.rbadge{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--paper);color:var(--ink-2);white-space:nowrap}
+  .rbadge::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--c,var(--brand))}
+  .lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+  @media (min-width:861px){
+    .t-roles{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,2fr)}
+    .t-tiers{grid-template-columns:minmax(0,.9fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1.8fr)}
+    .t-levels{grid-template-columns:minmax(0,.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr)}
+    .t-xp{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) minmax(0,2.2fr) minmax(0,.9fr)}
+    .t-perm{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) minmax(0,1.6fr)}
+    .t-post{grid-template-columns:minmax(0,.9fr) minmax(0,2.4fr)}
+  }
+  .xpnum{font-family:var(--font-mono);font-weight:600;color:var(--java)}

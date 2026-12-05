@@ -1,0 +1,4 @@
+/* 页面级样式：messages/show.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.threadbox{max-height:520px;overflow:auto;padding-right:4px}

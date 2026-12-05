@@ -1,0 +1,4 @@
+/* 页面级样式：notifications/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.tkchip{font-family:var(--font-mono);font-size:.74rem;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);border-radius:var(--r-pill);padding:3px 10px}

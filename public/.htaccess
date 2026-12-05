@@ -1,0 +1,17 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# 禁止 uploads 目录下的 PHP/PHTML/PHAR 等脚本文件被访问（双重防护）
+<DirectoryMatch ".*uploads.*">
+    php_admin_flag engine off
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pht|phar|phps|pl|py|jsp|asp|sh|cgi)$">
+        Require all denied
+    </FilesMatch>
+</DirectoryMatch>
+
+# 禁止隐藏文件访问（.env, .htaccess 等）
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

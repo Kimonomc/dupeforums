@@ -1,0 +1,15 @@
+/* 页面级样式：admin/announcement.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-hist{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.vf-hist:first-child{border-top:0;padding-top:0}
+.vf-hist__b{flex:1;min-width:0}
+.vf-hist__b b{display:block;font-size:.85rem;font-weight:600}
+.vf-hist__b em{display:block;font-style:normal;font-size:.72rem;color:var(--faint);margin-top:3px}
+.vf-banner{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px}
+.vf-banner__i{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.vf-banner__i svg{width:16px;height:16px}
+.vf-banner__b{flex:1;min-width:0}
+.vf-banner__b b{display:block;font-size:.88rem;font-weight:700}
+.vf-banner__b p{margin:5px 0 0;font-size:.8rem;color:var(--dim);line-height:1.6}
+.vf-banner__b a{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;color:var(--brand)}

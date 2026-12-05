@@ -1,0 +1,31 @@
+/* 页面级样式：admin/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-ordrow{grid-template-columns:76px minmax(0,1.4fr) 100px 92px 130px}
+.vf-feed{display:flex;flex-direction:column}
+.vf-fitem{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.vf-fitem:first-child{border-top:0;padding-top:0}
+.vf-fitem__i{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.vf-fitem__i svg{width:16px;height:16px}
+.vf-fitem__b{flex:1;min-width:0}
+.vf-fitem__b b{display:block;font-size:.85rem;font-weight:600;font-family:var(--font-mono)}
+.vf-fitem__b p{margin:4px 0 0;font-size:.79rem;color:var(--dim)}
+.vf-fitem__b em{font-style:normal;font-size:.72rem;color:var(--faint);display:block;margin-top:4px}
+.vf-todo{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.vf-todo:first-child{border-top:0;padding-top:0}
+.vf-todo__b{flex:1;min-width:0;font-size:.86rem;font-weight:600}
+.vf-bar{display:grid;grid-template-columns:108px minmax(0,1fr) 54px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.vf-bar:first-child{border-top:0}
+.vf-bar span{font-size:.84rem}
+.vf-bar b{font-family:var(--font-mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+.vf-mini{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
+.vf-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 14px}
+.vf-g4>div{background:var(--paper);border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
+.vf-g4 b{display:block;font-family:var(--font-display);font-size:1.12rem;font-weight:800;font-variant-numeric:tabular-nums}
+.vf-g4 span{font-size:.71rem;color:var(--faint)}
+.vf-brow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.84rem}
+.vf-brow:first-of-type{border-top:0}
+.vf-brow em{margin-left:auto;font-style:normal;font-family:var(--font-mono);font-size:.74rem;color:var(--faint)}
+.vf-pend{grid-template-columns:56px minmax(0,1.6fr) 130px 140px auto}
+@media (max-width:860px){.vf-ordrow{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.vf-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}

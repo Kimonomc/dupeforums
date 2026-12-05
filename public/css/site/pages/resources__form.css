@@ -1,0 +1,33 @@
+/* 页面级样式：resources/form.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 发布资源页专属样式（不改动公共 CSS） */
+  .nform{display:grid;gap:16px;max-width:860px}
+  .nform .pnl{padding:22px}
+  .nform .pnl__h{margin-bottom:16px}
+  .frow2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .frow2 .field{margin-bottom:0}
+  .req{color:var(--hot)}
+  .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);max-height:210px;overflow:auto}
+  .vgroups{padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+  .vgroups .vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px 10px}
+  .vgroups .vgrid label{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);cursor:pointer}
+  .vgroups input[type=checkbox],.platforms input[type=checkbox]{accent-color:var(--brand);width:14px;height:14px;flex-shrink:0}
+  .platforms label{display:flex;align-items:center;gap:6px;font-size:.79rem;color:var(--ink-2);cursor:pointer}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .ptag{padding:4px 12px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);font-size:.78rem;font-weight:600;transition:.18s}
+  .ptag:hover{border-color:var(--brand);color:var(--brand)}
+  .ptag.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .pricehint{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .radio{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);cursor:pointer}
+  .radio input{accent-color:var(--brand);width:15px;height:15px}
+  .filebox{border:1.5px dashed var(--line-2);border-radius:12px;padding:16px;background:var(--paper);font-size:.8rem;color:var(--faint)}
+  .nform .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .mutedx{font-size:.75rem;color:var(--faint);margin:7px 0 0}
+  .mc-hint{margin:9px 0 0;font-size:.72rem;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap}
+  .mc-hint a{color:var(--brand)}
+  @media (max-width:760px){
+    .frow2{grid-template-columns:1fr}
+    .platforms{grid-template-columns:1fr 1fr}
+    .vgroups .vgrid{grid-template-columns:repeat(3,1fr)}
+  }

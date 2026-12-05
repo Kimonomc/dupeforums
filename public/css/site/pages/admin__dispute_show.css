@@ -1,0 +1,22 @@
+/* 页面级样式：admin/dispute_show.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-i-b{background:var(--brand-soft);color:var(--brand)}
+.vf-i-g{background:var(--mint-soft);color:var(--mint)}
+.vf-i-d{background:var(--gold-soft);color:var(--gold)}
+.vf-i-h{background:var(--hot-soft);color:var(--hot)}
+.vf-body{min-width:0;flex:1}
+.vf-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vf-nm b{font-size:.92rem}
+.vf-meta{font-size:.78rem;color:var(--faint);margin-top:6px;line-height:1.7}
+.vf-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.vf-ucard{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.vf-ucard:first-child{border-top:0;padding-top:0}
+.vf-ucard:last-child{padding-bottom:0}
+.vf-ucard>.abtn{margin-left:auto;flex-shrink:0}
+.vf-hist{display:grid}
+.vf-hist a{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:.83rem;min-width:0}
+.vf-hist a:first-child{border-top:0}
+.vf-hist .id{font-family:var(--font-mono);font-size:.72rem;color:var(--dim);white-space:nowrap;flex-shrink:0}
+.vf-hist .rs{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.vf-hist a:hover .rs{color:var(--brand)}

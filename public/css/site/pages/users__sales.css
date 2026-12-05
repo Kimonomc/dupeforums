@@ -1,0 +1,26 @@
+/* 页面级样式：users/sales.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.dtable .drow.srow{grid-template-columns:100px minmax(0,1fr) 76px 76px 88px 68px 126px}
+.sres{display:flex;align-items:center;gap:13px;min-width:0}
+.sthumb{width:52px;height:52px;border-radius:13px;overflow:hidden;flex-shrink:0;background:linear-gradient(150deg,#E9EEF6,#D7E1F0);border:1px solid var(--line);display:grid;place-items:center}
+.sthumb img{width:100%;height:100%;object-fit:cover}
+.sthumb b{font-family:var(--font-display);font-weight:800;color:rgba(26,35,50,.3);font-size:1rem;letter-spacing:-.03em}
+.sres__t{min-width:0}
+.sres__t b{display:block;font-size:.92rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sres__t em{font-style:normal;display:block;font-size:.74rem;color:var(--faint);margin-top:3px}
+.srow .money{display:inline-flex;align-items:center;gap:5px}
+.srow .income{color:var(--java);font-weight:700}
+.payout{display:grid;gap:12px}
+.payout .li{display:flex;align-items:flex-start;gap:11px;font-size:.85rem;color:var(--ink-2);line-height:1.65}
+.payout .li i{width:24px;height:24px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-top:1px}
+.payout .li i svg{width:13px;height:13px}
+.payout .li b{color:var(--ink)}
+@media (max-width:860px){
+  .dtable .drow.srow{grid-template-columns:minmax(0,1fr) auto}
+  .srow .c-no,.srow .c-fee,.srow .c-time{display:none}
+}
+@media (max-width:560px){
+  .dtable .drow.srow{grid-template-columns:minmax(0,1fr)}
+  .srow .c-buyer{display:none}
+}

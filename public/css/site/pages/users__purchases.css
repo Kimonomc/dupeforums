@@ -1,0 +1,23 @@
+/* 页面级样式：users/purchases.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.dtable .drow.prow{grid-template-columns:minmax(0,1fr) 96px 104px 150px 148px}
+.pres{display:flex;align-items:center;gap:13px;min-width:0}
+.pthumb{width:56px;height:56px;border-radius:13px;overflow:hidden;flex-shrink:0;background:linear-gradient(150deg,#E9EEF6,#D7E1F0);border:1px solid var(--line);display:grid;place-items:center}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.pthumb b{font-family:var(--font-display);font-weight:800;color:rgba(26,35,50,.3);font-size:1.02rem;letter-spacing:-.03em}
+.pres__t{min-width:0}
+.pres__t b{display:block;font-size:.92rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pres__t em{font-style:normal;display:block;font-size:.74rem;color:var(--faint);margin-top:3px}
+.prow .c-paid{display:inline-flex;align-items:center;gap:6px}
+.prow .pact{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.prow .pact .muted{font-size:.78rem;color:var(--faint)}
+@media (max-width:860px){
+  .dtable .drow.prow{grid-template-columns:minmax(0,1fr) auto}
+  .prow .c-au,.prow .c-time{display:none}
+  .prow .pact{flex-direction:column;align-items:flex-end;gap:6px}
+}
+@media (max-width:560px){
+  .dtable .drow.prow{grid-template-columns:minmax(0,1fr)}
+  .prow .pact{flex-direction:row;align-items:center;justify-content:flex-start;margin-top:10px;width:100%}
+}

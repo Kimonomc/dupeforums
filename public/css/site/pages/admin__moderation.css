@@ -1,0 +1,12 @@
+/* 页面级样式：admin/moderation.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-col{display:grid;gap:3px;min-width:0}
+.vf-sub{font-style:normal;font-family:var(--font-mono);font-size:.68rem;color:var(--faint)}
+.vf-hist{display:grid}
+.vf-hist a{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:.83rem;min-width:0}
+.vf-hist a:first-child{border-top:0}
+.vf-hist .id{font-family:var(--font-mono);font-size:.72rem;color:var(--dim);white-space:nowrap;flex-shrink:0}
+.vf-hist .rs{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.vf-hist a:hover .rs{color:var(--brand)}
+.vf-hist .op{font-size:.75rem;color:var(--faint);white-space:nowrap;flex-shrink:0}

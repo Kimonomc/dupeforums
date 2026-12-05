@@ -1,0 +1,29 @@
+/* 页面级样式：orders/show.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.od{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.ohead{display:flex;align-items:center;gap:15px}
+.othumb{width:64px;height:64px;border-radius:15px;overflow:hidden;flex-shrink:0;background:linear-gradient(150deg,#E9EEF6,#D7E1F0);border:1px solid var(--line);display:grid;place-items:center}
+.othumb img{width:100%;height:100%;object-fit:cover}
+.othumb b{font-family:var(--font-display);font-weight:800;color:rgba(26,35,50,.3);font-size:1.2rem;letter-spacing:-.03em}
+.ohead__t{min-width:0}
+.ohead__t b{display:block;font-family:var(--font-display);font-size:1.06rem;font-weight:700;letter-spacing:-.02em}
+.ohead__t em{font-style:normal;display:block;font-size:.77rem;color:var(--faint);margin-top:4px}
+.ohead__m{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
+.kv{display:flex;flex-direction:column}
+.kv .r{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:.86rem}
+.kv .r:first-child{border-top:0}
+.kv .k{width:104px;flex-shrink:0;color:var(--faint)}
+.kv .v{flex:1;min-width:0;color:var(--ink)}
+.kv .v b{font-weight:700}
+.kv .money{display:inline-flex;align-items:center;gap:5px}
+.tl{position:relative;margin-top:2px}
+.tl::before{content:"";position:absolute;left:6px;top:9px;bottom:9px;width:2px;background:var(--line)}
+.tl .step{position:relative;padding:0 0 20px 28px}
+.tl .step:last-child{padding-bottom:0}
+.tl .step::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--line-2)}
+.tl .step--done::before{background:var(--brand);border-color:var(--brand)}
+.tl .step b{display:block;font-size:.87rem;font-weight:600}
+.tl .step em{font-style:normal;font-size:.75rem;color:var(--faint)}
+.actcol{display:grid;gap:12px;margin-top:14px}
+@media (max-width:980px){.od{grid-template-columns:1fr}}

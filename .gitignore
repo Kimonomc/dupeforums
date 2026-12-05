@@ -1,0 +1,6 @@
+/storage/
+/public/uploads/
+/public/captcha/
+.env
+*.log
+.DS_Store

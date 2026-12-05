@@ -1,0 +1,45 @@
+/* 页面级样式：forums/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 论坛首页轮播图（heiziyuan forums.html 页 <style> 原样迁移） */
+.fcar{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--paper-2);margin-bottom:20px}
+.fcar__track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.fcar__slide{position:relative;min-width:100%;display:block}
+.fcar__slide img{width:100%;height:clamp(210px,26vw,320px);object-fit:cover;display:block}
+.fcar__cap{
+  position:absolute;inset:auto 0 0 0;padding:clamp(18px,3vw,34px);
+  padding-left:clamp(64px,4.8vw,78px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  background:linear-gradient(90deg,rgba(13,20,30,.76) 0%,rgba(13,20,30,.46) 48%,rgba(13,20,30,0) 80%);
+}
+.fcar__k{
+  display:inline-flex;align-items:center;padding:3px 11px;border-radius:var(--r-pill);
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px);
+}
+.fcar__t{
+  font-family:var(--font-display);font-size:clamp(1rem,2vw,1.42rem);font-weight:800;letter-spacing:-.02em;
+  color:#fff;line-height:1.26;max-width:26em;text-shadow:0 2px 14px rgba(0,0,0,.4);
+}
+.fcar__d{font-size:.83rem;color:rgba(255,255,255,.88);max-width:34em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.fcar__more{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:.82rem;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+.fcar__nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:rgba(13,20,30,.42);backdrop-filter:blur(4px);
+  transition:background .2s,transform .2s;z-index:2;
+}
+.fcar__nav:hover{background:rgba(13,20,30,.74)}
+.fcar__nav svg{width:16px;height:16px}
+.fcar__nav--p{left:12px}
+.fcar__nav--n{right:12px}
+.fcar__dots{position:absolute;right:18px;bottom:16px;display:flex;gap:7px;z-index:2}
+.fcar__dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.5);transition:.25s}
+.fcar__dot:hover{background:rgba(255,255,255,.8)}
+.fcar__dot.on{width:22px;background:#fff}
+@media (max-width:640px){
+  .fcar__slide img{height:186px}
+  .fcar__nav{display:none}
+  .fcar__d{display:none}
+  .fcar__cap{padding-left:18px}
+  .fcar__dots{right:14px;bottom:12px}
+}

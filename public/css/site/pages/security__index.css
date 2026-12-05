@@ -1,0 +1,24 @@
+/* 页面级样式：security/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.bwrap{display:grid;gap:16px;margin-top:22px}
+.bwrap .pnl{padding:22px 24px}
+.bwrap h3{margin:0 0 10px;font-size:1.12rem}
+.bwrap h4{margin:18px 0 6px;font-size:.97rem}
+.bwrap p{color:var(--dim);line-height:1.8;margin:0 0 10px}
+.bwrap ul,.bwrap ol{color:var(--dim);line-height:1.85;margin:6px 0 10px;padding-left:20px}
+.bwrap li{margin:2px 0}
+.bwrap li b{color:var(--fg, inherit)}
+.bcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.bcol{grid-template-columns:minmax(0,1fr)}}
+.bcard{border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px}
+.bcard h4{margin:0 0 8px}
+.bcard--in{border-left:4px solid #2f7d5b}
+.bcard--out{border-left:4px solid var(--hot, #b8452b)}
+.btbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.btbl th,.btbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.btbl th{color:var(--dim);font-weight:600;white-space:nowrap}
+.btbl code{font-family:var(--font-mono)}
+.bpre{background:#0f1620;color:#d8e2ee;border-radius:var(--r-lg);padding:14px 16px;overflow:auto;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;margin:12px 0 0}
+.bmail{font-family:var(--font-mono);font-size:.9rem}
+.bwrap code{background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);border-radius:6px;padding:1px 6px;font-family:var(--font-mono);font-size:.86em}

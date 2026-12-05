@@ -1,0 +1,369 @@
+/* 应用功能层样式（原 public/app.css） */
+
+/* ============================================================
+   DupeForums —— 应用功能层样式（heiziyuan 主题）
+   仅承载「heiziyuan 静态页没有、但 PHP 应用必须具备」的组件：
+   提示条 / 合成验证码 / 等级进度弹层 / 移动端抽屉 / 富文本代码块
+   设计语言与 assets/{site,inner,account}.css 保持一致。
+   ============================================================ */
+
+/* ============================ 提示条 ============================ */
+.flashwrap{width:100%;max-width:var(--maxw);margin:14px auto 0;padding-inline:var(--pad)}
+.flash{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:13px 17px;border-radius:var(--r);font-size:.86rem;font-weight:500;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);
+}
+.flash+.flash{margin-top:8px}
+.flash::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:.45em;background:var(--brand)}
+.flash.success{background:var(--mint-soft);border-color:#BFE6CD;color:#14532D}
+.flash.success::before{background:var(--mint)}
+.flash.error{background:var(--hot-soft);border-color:#F6C6C4;color:#7F1D1D}
+.flash.error::before{background:var(--hot)}
+.flash.info{background:var(--brand-soft);border-color:#C6DCF6;color:#0D3A73}
+.flash.info::before{background:var(--brand)}
+
+/* ============================ 表单错误提示 ============================ */
+.err{
+  display:flex;align-items:center;gap:6px;margin:6px 0 0;
+  font-size:.77rem;color:var(--hot);font-weight:500;
+}
+.err::before{content:"!";display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--hot);color:#fff;font-size:.66rem;font-weight:700;flex-shrink:0}
+
+/* ============================ 只读/说明文本 ============================ */
+.muted{color:var(--dim)}
+.small{font-size:.8rem}
+.mono2{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em}
+
+/* ============================ 等级 / 徽章铭牌 ============================ */
+.lvbadge{display:inline-flex;align-items:center;vertical-align:middle;text-decoration:none}
+.lvbadge img{vertical-align:middle;image-rendering:pixelated}
+.bdg-img{object-fit:contain;image-rendering:pixelated;vertical-align:middle}
+
+/* ============================================================
+   Minecraft 合成台验证码
+   样式还原自 zh.minecraft.wiki 的 .mcui.mcui-Crafting_Table
+   ============================================================ */
+.pixel-image{image-rendering:pixelated}
+.mcui{
+  display:inline-block;position:relative;background-color:#c6c6c6;
+  border:2px solid;border-color:#dbdbdb #5b5b5b #5b5b5b #dbdbdb;
+  padding:6px;text-align:left;white-space:nowrap;vertical-align:bottom;
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.5);
+}
+.mcui-Crafting_Table>*{display:inline-block;vertical-align:top}
+.mcui-Crafting_Table .mcui-row{display:block}
+.mcui-Crafting_Table>.mcui-arrow{
+  background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAbCAQAAAC3zkURAAAARklEQVR42mMgBnT/7/6PS46JgR6g+z8EDqQLEHAgXYCAA+kCTFcwUcF08uFAGoCAAxsGA5sORnJeGFZl4jF2MEV5vTDQAAAKkhkRG3YgPAAAAABJRU5ErkJggg==") no-repeat;
+  width:32px;height:26px;margin:40px 4px 0;
+}
+.mcui-Crafting_Table>.mcui-output{margin-top:28px}
+.invslot{
+  position:relative;display:inline-block;background:center center/32px 32px no-repeat #8b8b8b;
+  border:2px solid;border-color:#373737 #fff #fff #373737;
+  box-sizing:content-box;width:32px;height:32px;font-size:16px;line-height:1;
+  text-align:left;vertical-align:bottom;cursor:pointer;
+}
+.invslot::before,.invslot::after{
+  content:"";position:absolute;background-color:#8b8b8b;height:2px;width:2px;pointer-events:none;
+}
+.invslot::before{bottom:-2px;left:-2px}
+.invslot::after{top:-2px;right:-2px}
+.invslot-large{padding:8px}
+.invslot-item{position:relative;display:grid;place-items:center;margin:-2px;padding:2px;width:32px;height:32px}
+.invslot-item img{width:32px;height:32px;max-width:none;aspect-ratio:1/1;object-fit:contain;image-rendering:pixelated}
+.mcui-Crafting_Table>.mcui-row.mcui-row-inventory{
+  display:flex;justify-content:space-between;width:100%;margin-top:6px;
+}
+/* 模块排版 */
+.mccap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mccap__hint{font-size:.79rem;color:var(--dim);margin:0 0 6px;line-height:1.6}
+.mccap__hint b{color:var(--ink)}
+.mcstatus{font-size:.78rem;color:var(--dim);min-height:1.25em;margin:10px 0 0}
+.invslot{touch-action:none}
+.invslot.is-empty{background-color:#6f6f6f}
+.invslot.is-sel{outline:2px solid #ffff55;outline-offset:1px}
+.invslot.is-over{outline:2px solid #fff;outline-offset:1px}
+.mc-drag-ghost{
+  position:fixed;width:34px;height:34px;pointer-events:none;z-index:1200;
+  image-rendering:pixelated;opacity:.85;transform:translate(-50%,-50%);display:none;
+}
+.mc-drag-ghost.active{display:block}
+
+/* 分步注册（heiziyuan register.html） */
+.steps{display:flex;align-items:center;gap:20px;list-style:none;margin:0 0 18px;padding:0}
+.steps__i{display:inline-flex;align-items:center;gap:7px;font-size:.79rem;color:var(--faint);font-weight:600}
+.steps__i::before{content:attr(data-n);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--faint);font-size:.68rem;font-weight:700}
+.steps__i.on{color:var(--brand)}
+.steps__i.on::before{background:var(--brand);color:#fff}
+.astep[hidden]{display:none}
+.astep__nav{display:flex;gap:9px}
+.astep__nav .btn{flex:1}
+.astep__nav .btn[hidden]{display:none}
+
+/* 「我不是机器人」验证入口 */
+.robot{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:11px;width:100%;padding:10px 13px;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  font-size:.84rem;color:var(--ink-2);cursor:pointer;text-align:left;transition:.2s;
+}
+.robot:hover{border-color:var(--brand);background:var(--card)}
+.robot__t{flex:1;min-width:0;transition:.25s}
+.robot__b{font-size:.72rem;color:var(--faint);white-space:nowrap;transition:.25s}
+.robot::after{
+  content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;margin-top:-1px;
+  background:var(--dim);border-radius:2px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.robot.is-ok{cursor:default;background:var(--paper-2);border-color:var(--line-2);pointer-events:none}
+.robot.is-ok::after{transform:scaleX(1)}
+.robot.is-ok .robot__t,.robot.is-ok .robot__b{color:var(--faint);font-weight:400}
+.btn:disabled{background:var(--line-2);color:var(--faint);box-shadow:none;pointer-events:none;transform:none}
+
+/* 验证面板（局部弹出，非全屏遮罩） */
+.mccap-panel{
+  margin-top:10px;padding:14px 16px 16px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);animation:popRise .18s cubic-bezier(.2,.9,.25,1);
+}
+.mccap-panel[hidden]{display:none}
+.mccap-panel__hd{display:flex;align-items:center;gap:8px}
+.mccap-panel__hd h3{flex:1;font-size:.95rem;font-family:var(--font-display);font-weight:700}
+.mccap-panel__x{border:0;background:none;color:var(--faint);font-size:20px;line-height:1;padding:0 4px;cursor:pointer}
+.mccap-panel__x:hover{color:var(--ink)}
+.mccap-panel .mccap-body{display:flex;justify-content:center;margin:10px 0 0;overflow-x:auto}
+@keyframes popRise{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.mcstat{font-size:.75rem;color:var(--faint);margin:10px 0 0;min-height:1.2em;transition:.2s}
+.mcstat.ok{color:var(--java);font-weight:600}
+.mcstat.err{color:var(--hot);font-weight:600}
+
+/* ============================ 等级进度弹层 ============================ */
+.lv-modal{position:fixed;inset:0;background:rgba(26,35,50,.5);z-index:900;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.lv-modal.open{display:flex}
+.lv-modal__p{background:var(--card);border-radius:var(--r-lg);width:100%;max-width:420px;padding:22px;box-shadow:var(--shadow-lg);position:relative;border:1px solid var(--line)}
+.lv-modal__x{position:absolute;top:10px;right:12px;font-size:20px;color:var(--faint);line-height:1;padding:4px 8px}
+.lv-modal__x:hover{color:var(--ink)}
+.lv-modal__t{font-size:1rem;font-family:var(--font-display);font-weight:700;margin:0 0 14px;padding-right:26px}
+.lv-modal__cur{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lv-modal__cur img{image-rendering:pixelated}
+.lv-modal__xp{font-size:.8rem;color:var(--dim)}
+.lv-modal__barwrap{height:12px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.lv-modal__bar{height:100%;background:linear-gradient(90deg,var(--brand),#4E97EC);border-radius:99px;transition:width .3s;width:0}
+.lv-modal__nums{display:flex;justify-content:space-between;font-size:.75rem;color:var(--faint)}
+.lv-modal__load{text-align:center;padding:22px;color:var(--faint);font-size:.86rem}
+.lv-modal__err{text-align:center;padding:22px;color:var(--hot);font-size:.86rem}
+
+/* ============================ 移动端导航抽屉 ============================ */
+.mnav{position:fixed;inset:0;z-index:400;display:none}
+.mnav.open{display:block}
+.mnav__veil{position:absolute;inset:0;background:rgba(26,35,50,.45);backdrop-filter:blur(4px)}
+.mnav__p{
+  position:absolute;top:9px;right:9px;left:9px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  padding:16px;max-height:calc(100vh - 18px);overflow:auto;animation:popRise .24s cubic-bezier(.2,.9,.25,1);
+}
+.mnav__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mnav__x{width:36px;height:36px;border-radius:11px;background:var(--paper-2);font-size:20px;line-height:1;display:grid;place-items:center;color:var(--ink-2)}
+.mnav__links{display:grid;gap:3px}
+.mnav__links a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;font-size:.88rem;color:var(--ink-2);font-weight:500}
+.mnav__links a svg{width:16px;height:16px;color:var(--brand);flex-shrink:0}
+.mnav__links a.is-on{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.mnav__bar{display:flex;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.mnav__bar .btn{flex:1}
+
+/* ============================ 语言切换浮层 ============================ */
+.lang-pop{
+  position:fixed;z-index:800;min-width:132px;padding:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow-lg);display:none;
+}
+.lang-pop.show{display:block}
+.lang-pop a{display:block;padding:8px 13px;border-radius:8px;font-size:.83rem;color:var(--ink-2)}
+.lang-pop a:hover{background:var(--brand-soft);color:var(--brand)}
+.lang-pop a.on{font-weight:700;background:var(--brand-soft);color:var(--brand)}
+
+/* ============================ 表格横向滚动保护 ============================ */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+
+/* ============================ 富文本代码块（Prism） ============================ */
+.rich-content pre{position:relative;background:#FAFBFC;color:#2C3E50;padding:38px 18px 16px 18px;border-radius:var(--r);overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.7;margin:18px 0;border:1px solid var(--line)}
+.rich-content pre code{background:transparent;padding:0;font-family:inherit;font-size:inherit;color:inherit}
+.rich-content pre .line-numbers{position:absolute;left:0;top:38px;bottom:0;width:40px;padding-right:8px;text-align:right;color:#B8C0CC;font-size:12px;line-height:1.7;user-select:none;pointer-events:none;border-right:1px solid var(--line);background:rgba(237,239,243,.7)}
+.rich-content pre .line-numbers span{display:block}
+.rich-content pre .copy-btn{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:5px;padding:5px 11px;font-size:12px;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:8px;cursor:pointer;opacity:.85;transition:.2s}
+.rich-content pre .copy-btn:hover{opacity:1;color:var(--brand);border-color:var(--brand)}
+.rich-content pre .copy-btn.copied{background:var(--mint);color:#fff;border-color:var(--mint)}
+.rich-content pre .copy-btn svg{width:14px;height:14px}
+.rich-content :not(pre)>code{background:var(--brand-soft);color:var(--brand-700);padding:2px 7px;border-radius:6px;font-family:var(--font-mono);font-size:87%}
+.rich-content img{max-width:100%;height:auto;border-radius:var(--r)}
+
+/* ============================ 隐藏内容解锁块 ============================ */
+.hide-content{margin:18px 0;border-radius:var(--r-lg);overflow:hidden;border:2px dashed var(--line-2)}
+.hide-content.hide-visible{border:1px solid var(--line);background:var(--paper);padding:16px 18px}
+.hide-admin-badge{background:var(--gold-soft);color:var(--gold);padding:6px 12px;font-size:.75rem;border-radius:8px;margin-bottom:12px;font-weight:600}
+.hide-locked{background:linear-gradient(135deg,var(--paper) 0%,var(--paper-2) 100%);padding:32px 24px;text-align:center}
+.hide-lock-icon{font-size:36px;margin-bottom:10px;opacity:.7}
+.hide-lock-title{font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.hide-lock-desc{font-size:.83rem;color:var(--dim);margin-bottom:16px}
+.hide-lock-actions{display:flex;justify-content:center;gap:10px}
+.hide-lock-btn{display:inline-flex;align-items:center;padding:9px 20px;background:var(--brand);color:#fff;border-radius:var(--r-pill);font-size:.83rem;font-weight:600}
+.hide-lock-btn:hover{background:var(--brand-700)}
+
+/* ============================ 富文本内容排版 ============================ */
+.rich-content{font-size:.95rem;line-height:1.78;color:var(--ink-2);word-wrap:break-word;overflow-wrap:break-word}
+.rich-content p{margin:0 0 14px}
+.rich-content h1,.rich-content h2,.rich-content h3,.rich-content h4,.rich-content h5,.rich-content h6{margin:22px 0 12px;font-family:var(--font-display);font-weight:700;color:var(--ink);line-height:1.3;scroll-margin-top:90px}
+.rich-content h1{font-size:1.7em}
+.rich-content h2{font-size:1.4em;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.rich-content h3{font-size:1.18em}
+.rich-content h4{font-size:1.04em}
+.rich-content ul,.rich-content ol{margin:12px 0;padding-left:26px}
+.rich-content li{margin:4px 0}
+.rich-content li::marker{color:var(--brand)}
+.rich-content blockquote{margin:14px 0;padding:11px 16px;border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 var(--r) var(--r) 0;color:var(--ink-2)}
+.rich-content blockquote p:last-child{margin-bottom:0}
+.rich-content a{color:var(--brand);border-bottom:1px solid rgba(21,101,192,.3)}
+.rich-content a:hover{border-bottom-color:var(--brand)}
+.rich-content hr{border:0;height:1px;background:var(--line);margin:22px 0}
+.rich-content table{width:100%;margin:16px 0;border-collapse:collapse;font-size:.87rem;display:block;overflow-x:auto}
+.rich-content th,.rich-content td{padding:9px 13px;border:1px solid var(--line);text-align:left}
+.rich-content thead th{background:var(--paper-2);font-weight:600;color:var(--ink)}
+.rich-content kbd{display:inline-block;padding:2px 7px;font-size:.75rem;background:var(--card);border:1px solid var(--line-2);border-radius:5px;box-shadow:0 1px 0 var(--line-2);font-family:var(--font-mono)}
+.rich-content details{margin:14px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rich-content summary{padding:10px 14px;cursor:pointer;font-weight:600;color:var(--brand);background:var(--brand-soft);list-style:none}
+.rich-content summary::-webkit-details-marker{display:none}
+.rich-content details>div,.rich-content details>p{padding:12px 14px;margin:0}
+.rich-content figure{margin:14px 0;text-align:center}
+.rich-content figcaption{font-size:.78rem;color:var(--faint);padding:6px 0}
+
+/* ============================ 响应式 ============================ */
+@media (max-width:860px){
+  .flashwrap{padding-inline:16px}
+  .mccap-panel{padding:12px}
+  .invslot{width:28px;height:28px;background-size:28px 28px}
+  .invslot-item,.invslot-item img{width:28px;height:28px}
+}
+
+/* ============================ 资源卡片版本标签：窄屏防溢出 ============================
+   应用侧 mc_version 可能被折叠成较长的版本串（如「MC 1.16 / 26 / 26.2 …」），
+   heiziyuan 设计稿的 .ver 是 nowrap，长串在窄屏会撑破卡片产生横向滚动；
+   这里只在窄屏允许换行，保证不出现横向滚动条。 */
+@media (max-width:640px){
+  .rres__m{min-width:0;max-width:100%}
+  .rres__m .ver{white-space:normal;word-break:break-word;max-width:100%}
+  .rc__meta .ver{white-space:normal;word-break:break-word;max-width:100%}
+}
+
+/* ============================ 顶部导航：登录态适配 ============================
+   登录后 .nav__act 比设计稿的登录态更宽，而 --maxw 只有 1240px（内容区 1152px），
+   于是 .nav__links 被挤压成两行（每个菜单文字竖排换行）。
+   处理：
+   ① 登录态下菜单文字永不换行；
+   ② 在放不下之前就把菜单折叠进汉堡抽屉 —— 抽屉与账户页侧栏里
+      已有私信 / 钱包 / 订单 / 通知 / 设置 / 退出 等全部入口，功能不丢；
+      顶部导航新增「私信」未读入口后动作区再加宽约 46px，
+      实测 1280px 下溢出 7px，故阈值由 1279px 上调至 1299px；
+   ③ 用户名过长时省略号截断，避免把导航顶宽。
+   未登录态完全沿用设计稿行为（菜单在 ≤1100px 折叠），不做任何改动。 */
+body.is-auth .nav__links a{white-space:nowrap}
+body.is-auth .userchip span{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1299px){
+  body.is-auth .nav__links{display:none}
+  body.is-auth .burger{display:grid}
+}
+
+/* ============================ 行内小图标：修复被全局规则压成块级 ============================
+   heiziyuan/assets/site.css 里有 `img,svg{display:block}`（本意是给卡片封面等大图用），
+   但它会把「文字行内的小图标」也变成块级，导致图标另起一行 —— 典型表现是分类页标题
+   「[方块图标] 我的世界」里图标被顶到标题上一行。这里把行内图标恢复为行内块并垂直居中；
+   卡片封面等块级大图各自有更高优先级的选择器（如 .phero__bg img），不受影响。 */
+.pagehead h1 img,
+.vf-catic,
+.bdg-img,
+.ingot,
+.lvbadge img,
+.rc__price .ingot,
+.pill .ingot{display:inline-block;vertical-align:middle}
+
+/* ============================ 面包屑与紧随其后的卡片留出呼吸感 ============================
+   设计稿的 .crumbs 没有下边距：当它后面直接接卡片（版块头 .bhead、.pnl、.detailgrid 等，
+   这些页面没有 .pagehead 过渡）时，卡片会贴到面包屑上。这里只给「面包屑 + 卡片」这种组合
+   加一点上边距；后面是 .pagehead 的页面不受影响（.pagehead 自带间距）。 */
+.crumbs + .bhead,
+.crumbs + .pnl,
+.crumbs + .panel,
+.crumbs + .board,
+.crumbs + .detailgrid,
+.crumbs + .layout,
+.crumbs + .errbox{margin-top:22px}
+@media (max-width:640px){
+  .crumbs + .bhead,
+  .crumbs + .pnl,
+  .crumbs + .panel,
+  .crumbs + .board,
+  .crumbs + .detailgrid,
+  .crumbs + .layout,
+  .crumbs + .errbox{margin-top:18px}
+}
+
+/* ============================ 结果区 AJAX 局部刷新加载态 ============================ */
+[data-ajax-results]{position:relative;transition:opacity .18s ease}
+[data-ajax-results].is-loading{opacity:.55}
+
+/* ============================ 错误页（403 / 404 / 419 / 429 / 500） ============================ */
+.errbox{
+  max-width:640px;margin-inline:auto;text-align:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lg);
+  padding:clamp(34px,5vw,56px) clamp(20px,5vw,48px);
+  --errc:var(--brand);
+  position:relative;overflow:hidden;
+}
+.errbox::before{                       /* 顶部主题色光带 */
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,transparent 5%,var(--errc),transparent 95%);
+  opacity:.6;
+}
+.errbox .errghost{                     /* 背景大号错误码水印 */
+  position:absolute;right:-6px;top:-30px;
+  font:800 7.5rem/1 var(--font-display);letter-spacing:-.05em;
+  color:color-mix(in srgb,var(--errc) 9%,transparent);
+  user-select:none;pointer-events:none;
+}
+.erricon{
+  width:96px;height:96px;margin:0 auto 20px;border-radius:50%;
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--errc) 12%,transparent);
+  color:var(--errc);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--errc) 22%,transparent);
+}
+.erricon svg{width:48px;height:48px}
+.errcode{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:.76rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--errc);
+  background:color-mix(in srgb,var(--errc) 12%,transparent);
+  padding:6px 14px;border-radius:var(--r-pill);
+}
+.errbox h1{margin:18px 0 0;font-size:clamp(1.7rem,4vw,2.5rem)}
+.errmsg{margin:12px auto 0;max-width:40em;color:var(--dim);font-size:.96rem;line-height:1.75}
+.errbox .bigsearch{max-width:470px;margin:28px auto 0}
+.erract{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.erract .btn{--bh:46px;padding:0 22px;font-size:.93rem}
+.errlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line)}
+.errlinks a{font-size:.84rem;color:var(--dim);transition:color .2s}
+.errlinks a:hover{color:var(--brand)}
+/* 错误码主题色 */
+.err--brand{--errc:var(--brand)}
+.err--hot{--errc:var(--hot)}
+.err--gold{--errc:var(--gold)}
+@media (max-width:640px){
+  .errbox .errghost{font-size:4.8rem;right:-4px;top:-10px}
+  .erricon{width:80px;height:80px}
+  .erricon svg{width:40px;height:40px}
+  .erract .btn{--bh:42px;padding:0 16px;font-size:.88rem}
+}

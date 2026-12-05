@@ -1,0 +1,6 @@
+/* 页面级样式：admin/users.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-av{background:var(--brand-soft);color:var(--brand)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}

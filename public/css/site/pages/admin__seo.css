@@ -1,0 +1,15 @@
+/* 页面级样式：admin/seo.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-i-b{background:var(--brand-soft);color:var(--brand)}
+.vf-i-g{background:var(--mint-soft);color:var(--mint)}
+.vf-i-d{background:var(--gold-soft);color:var(--gold)}
+.vf-i-h{background:var(--hot-soft);color:var(--hot)}
+.astat .vf-sm{font-size:1.05rem}
+.vf-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.vf-li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);min-width:0;font-size:.84rem}
+.vf-li:first-child{border-top:0}
+.vf-code{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vf-name{font-size:.85rem;color:var(--ink-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vf-m{font-size:.74rem;color:var(--faint);white-space:nowrap;flex-shrink:0}
+.vf-li .abtn{flex-shrink:0}

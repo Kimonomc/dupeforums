@@ -1,0 +1,32 @@
+/* 页面级样式：disputes/show.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 售后工单详情页专属样式（不改动公共 CSS） */
+  .vf-kv{display:grid;gap:0}
+  .vf-kv>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.84rem;align-items:baseline}
+  .vf-kv>div:first-child{border-top:0}
+  .vf-kv .k{color:var(--faint);font-size:.78rem}
+  .vf-kv .v{min-width:0;color:var(--ink-2);word-break:break-word}
+  .vf-money{display:inline-flex;align-items:center;gap:5px}
+  .vf-tl{display:grid;gap:0}
+  .vf-tl__i{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px;padding-bottom:18px;position:relative}
+  .vf-tl__i:last-child{padding-bottom:0}
+  .vf-tl__i::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}
+  .vf-tl__i:last-child::before{display:none}
+  .vf-tl__d{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);z-index:1;box-shadow:0 0 0 3px var(--card)}
+  .vf-tl__d svg{width:12px;height:12px;color:#fff}
+  .vf-tl__i.is-ok .vf-tl__d{background:var(--mint)}
+  .vf-tl__i.is-on .vf-tl__d{background:var(--brand)}
+  .vf-tl__i.is-on .vf-tl__b b{color:var(--brand)}
+  .vf-tl__b{min-width:0;padding-top:2px}
+  .vf-tl__b b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+  .vf-tl__b p{margin:6px 0 0;font-size:.83rem;color:var(--dim);line-height:1.72}
+  .vf-tl__b em{font-style:normal;display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--faint);margin-top:6px}
+  .vf-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .vf-list li{display:flex;gap:8px;font-size:.82rem;color:var(--ink-2);line-height:1.65}
+  .vf-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);flex-shrink:0;margin-top:7px}
+  .vf-danger{color:var(--hot)}
+  .vf-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .vf-muted{font-size:.75rem;color:var(--faint);margin:12px 0 0}
+  .vf-op{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .vf-op:first-of-type{margin-top:0;padding-top:0;border-top:0}

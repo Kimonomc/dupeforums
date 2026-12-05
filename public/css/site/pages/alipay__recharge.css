@@ -1,0 +1,16 @@
+/* 页面级样式：alipay/recharge.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.preset{padding:13px 10px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);font-weight:700;font-size:1.02rem;color:var(--ink);text-align:center;transition:.18s;font-family:var(--font-mono)}
+.preset:hover{border-color:var(--brand);color:var(--brand)}
+.preset.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 3px var(--brand-tint)}
+.preset em{font-style:normal;display:block;margin-top:3px;font-family:var(--font-sans);font-size:.69rem;font-weight:500;color:var(--faint)}
+.sum{display:grid;gap:11px}
+.sum>div{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.87rem}
+.sum>div>span{color:var(--dim)}
+.sum b{font-family:var(--font-mono);font-weight:600}
+.sum .tot{padding-top:11px;border-top:1px solid var(--line)}
+.sum .tot>b{color:var(--brand);font-size:1.05rem}
+.ways{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+@media (max-width:640px){.presets{grid-template-columns:repeat(2,1fr)}}

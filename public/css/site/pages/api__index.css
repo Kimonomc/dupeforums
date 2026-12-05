@@ -1,0 +1,29 @@
+/* 页面级样式：api/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 单列栅格必须显式 minmax(0,1fr)：否则列会被表格的 min-content 撑宽，导致窄屏横向溢出 */
+.apidoc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+.apidoc>*{min-width:0}
+.apidoc .pnl{padding:22px 24px}
+.apidoc h3{margin:0 0 10px;font-size:1.12rem}
+.apidoc h4{margin:20px 0 6px;font-size:.98rem}
+.apidoc p{color:var(--dim);line-height:1.78;margin:0 0 10px}
+.apidoc ul,.apidoc ol{color:var(--dim);line-height:1.85;margin:6px 0 10px;padding-left:20px}
+.apidoc pre{background:#0f1620;color:#d8e2ee;border-radius:var(--r-lg);padding:14px 16px;overflow:auto;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;margin:12px 0 0}
+.apidoc p code,.apidoc li code,.apidoc td code{background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);border-radius:6px;padding:1px 6px;font-family:var(--font-mono);font-size:.86em}
+.ep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-bottom:1px dashed var(--line);padding:12px 0}
+.ep:last-child{border-bottom:0}
+.mth{font-family:var(--font-mono);font-size:.7rem;font-weight:700;border-radius:6px;padding:3px 9px;color:#fff;letter-spacing:.03em}
+.mth--get{background:#2f7d5b}.mth--post{background:#2b62b8}
+.ep__p{font-family:var(--font-mono);font-size:.86rem}
+.sc{font-family:var(--font-mono);font-size:.72rem;border-radius:var(--r-pill);padding:2px 9px;border:1px solid var(--line);color:var(--dim)}
+.sc--open{border-color:var(--mint);color:var(--mint)}
+.ep__d{flex-basis:100%;font-size:.84rem;color:var(--dim)}
+.apitbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem}
+.apidoc .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.apidoc .tw .apitbl{margin-top:0}
+.apidoc .tw::-webkit-scrollbar{height:6px}
+.apidoc .tw::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+.apitbl th,.apitbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.apitbl th{color:var(--dim);font-weight:600;white-space:nowrap}
+@media (max-width:640px){.apidoc .pnl{padding:18px 16px}}

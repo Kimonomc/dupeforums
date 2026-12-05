@@ -1,0 +1,25 @@
+/* 页面级样式：resources/versions.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 版本历史页专属样式（不改动公共 CSS） */
+  .vf-note{border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:12px 16px;font-size:.85rem;color:var(--ink-2);margin-bottom:16px}
+  .vf-note b{color:var(--ink)}
+  .vf-note code{font-family:var(--font-mono);font-size:.8rem;color:var(--brand)}
+  .vf-vrow{grid-template-columns:104px minmax(0,1fr) 76px 108px 130px 130px}
+  .vf-ver{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .vf-ver b{font-family:var(--font-mono);font-size:.84rem;font-weight:600;color:var(--ink)}
+  .vf-mono{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vf-vact{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end}
+  .vf-log{font-size:.78rem;color:var(--brand);font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vf-rcv{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);margin-bottom:14px;display:grid;place-items:center}
+  .vf-rcv img{width:100%;height:100%;object-fit:cover;display:block}
+  .vf-rcv b{font-family:var(--font-display);font-weight:800;color:rgba(26,35,50,.3)}
+  .vf-info{display:grid;gap:9px}
+  .vf-info div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.83rem;color:var(--dim)}
+  .vf-info b{font-family:var(--font-mono);color:var(--ink);font-weight:600}
+  .vf-info .gold{color:var(--gold)}
+  .vf-swt{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .vf-swt>span{font-size:.84rem;color:var(--ink-2)}
+  @media (max-width:860px){
+    .vf-vrow{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  }

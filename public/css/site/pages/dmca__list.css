@@ -1,0 +1,7 @@
+/* 页面级样式：dmca/list.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+@media (min-width:861px){
+    .dmow{grid-template-columns:70px minmax(0,1.7fr) minmax(0,.9fr) 118px 150px auto}
+  }
+  .dmow .c-act{justify-self:end}

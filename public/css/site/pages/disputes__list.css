@@ -1,0 +1,25 @@
+/* 页面级样式：disputes/list.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.dtable .drow.disrow{grid-template-columns:74px minmax(0,1.4fr) minmax(0,2.1fr) 108px 132px 84px}
+.disrow .reason{min-width:0;font-size:.85rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.disrow .dres{font-size:.86rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard{max-width:760px}
+.fcard h3{font-size:1.02rem;margin-bottom:4px}
+.kv{display:flex;flex-direction:column;margin:12px 0 4px}
+.kv .r{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:.85rem}
+.kv .r:first-child{border-top:0}
+.kv .k{width:104px;flex-shrink:0;color:var(--faint)}
+.kv .v{flex:1;min-width:0;color:var(--ink)}
+.kv .money{display:inline-flex;align-items:center;gap:5px}
+.frow2{display:grid;gap:16px;margin-top:8px}
+.frow2 textarea.ainput{height:auto;min-height:150px;padding:12px 14px;resize:vertical;line-height:1.65}
+.fact{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:860px){
+  .dtable .drow.disrow{grid-template-columns:74px minmax(0,1fr) auto}
+  .disrow .reason,.disrow .c-time{display:none}
+}
+@media (max-width:560px){
+  .dtable .drow.disrow{grid-template-columns:minmax(0,1fr)}
+  .disrow .c-no{display:none}
+}

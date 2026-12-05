@@ -1,0 +1,10 @@
+/* 页面级样式：resources/categories.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.kidgroups{display:flex;flex-direction:column;gap:16px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .ktgroup__h{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+  .ktgroup__h b{font-size:.88rem;font-weight:600}
+  .ktgroup__h span{font-size:.76rem;color:var(--faint)}
+  .kidtags{display:flex;flex-wrap:wrap;gap:7px}
+  .kid--sm{padding:5px 10px}
+  .kid--sm b{font-size:.78rem}

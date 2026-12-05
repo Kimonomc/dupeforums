@@ -1,0 +1,10 @@
+/* 页面级样式：wallet/transactions.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-ta{width:150px;max-width:100%}
+.vf-tb{width:142px;max-width:100%}
+.vf-tc{width:210px;max-width:100%}
+.dtable .drow.vf-txrow{grid-template-columns:88px 100px 110px 110px minmax(0,1.6fr) 130px}
+@media (max-width:860px){
+  .dtable .drow.vf-txrow{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,63 @@
+/* 页面级样式：forums/thread.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* ===== heiziyuan thread.html 页面样式 ===== */
+.titem{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.titem+.titem{margin-top:16px}
+.titem__h{display:flex;align-items:center;gap:12px;padding:15px 20px;background:var(--paper-2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.titem__h .who{display:flex;align-items:center;gap:10px;min-width:0}
+.titem__h .ava{width:34px;height:34px;border-radius:11px;overflow:hidden;flex-shrink:0;background:var(--brand-soft);display:grid;place-items:center}
+.titem__h .ava img{width:100%;height:100%;object-fit:cover}
+.titem__h .who b{font-size:.9rem;font-weight:700;display:block}
+.titem__h .who em{font-style:normal;font-size:.71rem;color:var(--faint)}
+.titem__h .meta{margin-left:auto;font-family:var(--font-mono);font-size:.72rem;color:var(--faint);text-align:right;line-height:1.5}
+.titem__b{padding:18px 20px}
+.badgerow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.badgerow img{width:26px;height:26px;image-rendering:pixelated}
+.badgerow .lbl{font-size:.72rem;color:var(--faint);align-self:center;margin-right:2px}
+/* 正文富文本 */
+.pbody{font-size:.92rem;line-height:1.78;color:var(--ink-2);word-break:break-word}
+.pbody h2{font-size:1.05rem;margin:22px 0 10px;padding-left:11px;border-left:3px solid var(--brand)}
+.pbody h2:first-child{margin-top:0}
+.pbody h3{font-size:.96rem;margin:18px 0 8px}
+.pbody p{margin:9px 0}
+.pbody ol,.pbody ul{margin:9px 0;padding-left:22px;display:grid;gap:5px}
+.pbody code{font-family:var(--font-mono);font-size:.82em;background:var(--brand-soft);color:var(--brand-700);padding:2px 6px;border-radius:6px}
+.pbody pre{margin:11px 0;padding:34px 14px 14px 16px;border-radius:12px;background:#F7F9FC;border:1px solid var(--line);overflow:auto;position:relative}
+.pbody pre::before{content:"";position:absolute;top:12px;left:14px;width:10px;height:10px;border-radius:50%;background:#FF5F56;box-shadow:18px 0 0 #FFBD2E,36px 0 0 #27CA40}
+.pbody pre code{background:none;color:#2C3E50;padding:0;font-size:.82rem;line-height:1.7;border-radius:0}
+.pbody table{border-collapse:collapse;margin:11px 0;font-size:.85rem}
+.pbody table td,.pbody table th{border:1px solid var(--line-2);padding:6px 12px}
+.pbody table thead th,.pbody table tr:first-child td{background:var(--paper-2);font-weight:600}
+.pbody blockquote{margin:11px 0;padding:9px 15px;border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 8px 8px 0;color:var(--ink-2)}
+.pbody details{margin:11px 0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.pbody summary{cursor:pointer;font-weight:600;color:var(--ink)}
+/* 操作栏 */
+.pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+.pact form{display:inline;margin:0}
+.minibtns{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--card);font-size:.78rem;font-weight:600;color:var(--ink-2);transition:.18s;cursor:pointer}
+.minibtns:hover{border-color:var(--brand);color:var(--brand)}
+.minibtns svg{width:14px;height:14px}
+.minibtns.liked{background:var(--hot-soft);border-color:var(--hot);color:var(--hot)}
+.minibtns.danger{color:var(--hot)}
+/* 回复框 */
+.rbox textarea{width:100%;min-height:150px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:.9rem;color:var(--ink);outline:none;resize:vertical;line-height:1.7}
+.rbox textarea:focus{border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px var(--brand-tint)}
+.rbox .att{margin-top:14px}
+.rbox .att input[type=file]{font-size:.82rem;color:var(--dim)}
+.rbox .mutedx{font-size:.74rem;color:var(--faint);margin:7px 0 0}
+@media (max-width:640px){
+  .titem__h .meta{margin-left:0;width:100%;text-align:left}
+}
+/* ===== 应用功能件补充样式（附件 / 引用 / 迷你按钮） ===== */
+.quote-block{background:var(--paper-2);border-left:3px solid var(--brand);padding:6px 10px;margin:6px 0;font-size:.86rem;color:var(--ink-2);border-radius:0 8px 8px 0}
+.attach-list{margin-top:10px;font-size:.82rem}
+.attach-list .attach-item{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;padding:5px 10px;background:var(--paper-2);border-radius:8px;border:1px solid var(--line)}
+.attach-price{color:var(--gold);font-weight:700}
+.attach-sold{color:var(--faint);margin-left:4px}
+.btn-mini{padding:3px 9px;font-size:.76rem;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer;border-radius:8px}
+.btn-mini:hover{border-color:var(--brand);color:var(--brand)}
+.btn-mini.liked{background:var(--hot-soft);border-color:var(--hot);color:var(--hot)}
+.btn-mini.danger{color:var(--hot)}
+.btn-mini.buy{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
+.btn-mini.download{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}

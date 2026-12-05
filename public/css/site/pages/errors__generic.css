@@ -1,0 +1,56 @@
+/* 页面级样式：errors/generic.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* ===== 错误页专用样式（内联，独立于 app.css，避免边缘缓存失效问题） ===== */
+.errbox{
+  max-width:640px;margin-inline:auto;text-align:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lg);
+  padding:clamp(34px,5vw,56px) clamp(20px,5vw,48px);
+  --errc:var(--brand);
+  position:relative;overflow:hidden;
+}
+.errbox::before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,transparent 5%,var(--errc),transparent 95%);opacity:.6;
+}
+.errbox .errghost{
+  position:absolute;right:-6px;top:-30px;
+  font:800 7.5rem/1 var(--font-display);letter-spacing:-.05em;
+  color:color-mix(in srgb,var(--errc) 9%,transparent);
+  user-select:none;pointer-events:none;
+}
+.erricon{
+  width:96px;height:96px;margin:0 auto 20px;border-radius:50%;
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--errc) 12%,transparent);
+  color:var(--errc);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--errc) 22%,transparent);
+}
+.erricon svg{width:48px;height:48px}
+.errcode{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:.76rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--errc);
+  background:color-mix(in srgb,var(--errc) 12%,transparent);
+  padding:6px 14px;border-radius:var(--r-pill);
+}
+.errbox h1{margin:18px 0 0;font-size:clamp(1.7rem,4vw,2.5rem)}
+.errmsg{margin:12px auto 0;max-width:40em;color:var(--dim);font-size:.96rem;line-height:1.75}
+.errbox .bigsearch{max-width:470px;margin:28px auto 0}
+.erract{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.erract .btn{--bh:46px;padding:0 22px;font-size:.93rem}
+.errlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line)}
+.errlinks a{font-size:.84rem;color:var(--dim);transition:color .2s}
+.errlinks a:hover{color:var(--brand)}
+.err--brand{--errc:var(--brand)}
+.err--hot{--errc:var(--hot)}
+.err--gold{--errc:var(--gold)}
+@media (max-width:640px){
+  .errbox .errghost{font-size:4.8rem;right:-4px;top:-10px}
+  .erricon{width:80px;height:80px}
+  .erricon svg{width:40px;height:40px}
+  .erract .btn{--bh:42px;padding:0 16px;font-size:.88rem}
+}

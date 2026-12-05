@@ -1,0 +1,22 @@
+/* 页面级样式：resources/update_request.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* 催更申请页专属样式（不改动公共 CSS） */
+  .layout.vf-rev{grid-template-columns:minmax(0,1fr) 300px}
+  .vf-rcard{display:flex;gap:16px;align-items:center}
+  .vf-rcov{width:92px;height:92px;border-radius:14px;overflow:hidden;flex-shrink:0;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center}
+  .vf-rcov img{width:100%;height:100%;object-fit:cover;display:block}
+  .vf-rcov b{font-family:var(--font-display);font-weight:800;color:rgba(26,35,50,.3);font-size:1.2rem}
+  .vf-rmain{min-width:0}
+  .vf-rtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-display);font-size:1.05rem;font-weight:700;letter-spacing:-.018em}
+  .vf-rmeta{margin-top:8px;font-size:.83rem;color:var(--dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .vf-rmeta a{color:var(--brand);font-weight:600}
+  .vf-price{display:inline-flex;align-items:center;gap:4px;color:var(--gold);font-weight:600}
+  .vf-ta{width:100%;min-height:120px;padding:11px 13px;border-radius:11px;font-size:.84rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);outline:none;transition:.2s;font-family:inherit;resize:vertical;line-height:1.7}
+  .vf-ta:focus{border-color:var(--brand);background:var(--card);box-shadow:0 0 0 3px var(--brand-tint)}
+  .field>label.check{font-weight:500;font-size:.82rem;color:var(--ink-2)}
+  .vf-frow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .vf-tips{margin:0;padding-left:18px;display:grid;gap:8px;font-size:.83rem;color:var(--dim);line-height:1.6}
+  @media (max-width:1100px){
+    .layout.vf-rev{grid-template-columns:1fr}
+  }

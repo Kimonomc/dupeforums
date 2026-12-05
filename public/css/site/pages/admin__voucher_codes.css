@@ -1,0 +1,7 @@
+/* 页面级样式：admin/voucher_codes.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.a-vcodes{grid-template-columns:minmax(0,1.1fr) 78px 86px 104px 112px 106px auto}
+.vcode{display:flex;align-items:center;gap:8px;min-width:0}
+.vcode .num{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1200px){.acols{grid-template-columns:1fr}}

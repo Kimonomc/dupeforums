@@ -1,0 +1,29 @@
+/* 页面级样式：admin/forums.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.vf-thumb{width:96px;height:54px;border-radius:8px;flex-shrink:0;overflow:hidden;background:linear-gradient(140deg,#1565C0,#4E97EC)}
+.vf-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vf-car{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.vf-car:first-of-type{border-top:0;padding-top:0}
+.vf-car__b{flex:1;min-width:0}
+.vf-car__b b{display:block;font-size:.86rem;font-weight:600}
+.vf-car__b em{font-style:normal;display:block;font-size:.72rem;color:var(--faint);margin-top:4px;font-family:var(--font-mono);word-break:break-all}
+.vf-car__acts{display:flex;align-items:center;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.vf-group{margin-bottom:16px}
+.vf-group:last-of-type{margin-bottom:0}
+.vf-group__h{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.vf-board{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.vf-board:first-of-type{border-top:0}
+.vf-board img{width:32px;height:32px;border-radius:8px;flex-shrink:0;object-fit:cover}
+.vf-board__b{flex:1;min-width:0}
+.vf-board__b b{display:block;font-size:.86rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vf-board__b span{display:block;font-size:.72rem;color:var(--faint);font-family:var(--font-mono)}
+.vf-board__n{font-family:var(--font-mono);font-size:.74rem;color:var(--dim);white-space:nowrap}
+.vf-board__acts{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.vf-mod{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.vf-mod:first-child{border-top:0;padding-top:0}
+.vf-mod__b{flex:1;min-width:0;font-size:.85rem;font-weight:600}
+.vf-mod__b em{display:block;font-style:normal;font-size:.72rem;color:var(--faint);font-weight:400;margin-top:3px}
+.vf-sub{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}

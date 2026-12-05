@@ -1,0 +1,16 @@
+/* 页面级样式：system/index.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.sysgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+@media (max-width:760px){.sysgrid{grid-template-columns:minmax(0,1fr)}}
+.sysrows{margin:0;padding:0;list-style:none}
+.sysrows li{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.sysrows li:last-child{border-bottom:0}
+.sysrows b{font-weight:600;color:var(--dim);white-space:nowrap}
+.sysrows span{text-align:right;word-break:break-all;min-width:0}
+.sysnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:4px}
+.sysnum div{border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 10px;text-align:center}
+.sysnum b{display:block;font-size:1.45rem;line-height:1.25}
+.sysnum em{font-style:normal;font-size:.78rem;color:var(--dim)}
+.syspow{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);text-align:center;color:var(--dim);font-size:.86rem;line-height:2}
+.syspow strong{color:var(--brand)}

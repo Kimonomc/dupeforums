@@ -1,0 +1,9 @@
+/* 页面级样式：admin/task_submissions.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+.a-tsubs{grid-template-columns:minmax(0,1fr) 132px minmax(0,1.4fr) 104px minmax(0,1.5fr)}
+.a-tsubs2{grid-template-columns:minmax(0,1fr) 132px 92px minmax(0,1fr) 104px 104px}
+.keycell{font-family:var(--font-mono);font-size:.76rem;word-break:break-all;color:var(--dim)}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.acts .ainput{max-width:180px}
+@media (max-width:1200px){.a-tsubs,.a-tsubs2{grid-template-columns:1fr}}

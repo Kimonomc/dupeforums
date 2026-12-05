@@ -1,0 +1,19 @@
+/* 页面级样式：forums/moderator_panel.php
+   已从视图内联样式中迁出；布局会按 layoutTemplate 自动加载本文件。 */
+
+/* ===== heiziyuan moderator.html 页面样式 ===== */
+@media (min-width:861px){
+  .vf-mrow{grid-template-columns:88px minmax(0,1.4fr) minmax(0,1fr) 130px 108px auto}
+  .vf-throw{grid-template-columns:minmax(0,1.5fr) 108px 110px 150px auto}
+}
+.vf-binfo{text-align:right;font-size:.78rem;color:var(--ink-2);display:grid;gap:4px}
+.vf-binfo em{font-style:normal;font-family:var(--font-mono);font-size:.7rem;color:var(--faint)}
+.vf-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vf-acts form{display:inline;margin:0}
+.vf-danger{color:var(--hot)}
+.vf-mrow .btn--ok{background:var(--mint);color:#fff;box-shadow:none}
+.vf-browse{display:block;font-style:normal;font-size:.72rem;color:var(--faint);margin-top:3px}
+.vf-note{font-size:.82rem;color:var(--dim);margin:0;line-height:1.7}
+@media (max-width:860px){
+  .vf-binfo{grid-column:1 / -1;text-align:left}
+}

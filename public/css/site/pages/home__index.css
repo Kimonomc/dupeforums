@@ -828,6 +828,20 @@ body.mc-home.mc-day .btn--outline:hover {
 }
 body.mc-home.mc-day .btn--ink { background: oklch(22% 0.02 85); color: oklch(97% 0.01 85); }
 body.mc-home.mc-day .btn--ink:hover { background: oklch(12% 0.02 85); }
+/* 昼色下 .btn 的白底覆盖会压过 --primary 的蓝底（同特异性后置），
+   导致白字落白底；这里以同特异性后置规则恢复蓝底白字。 */
+body.mc-home.mc-day .btn--primary {
+  background: oklch(45% 0.19 258);
+  border-color: oklch(34% 0.16 260);
+  color: #fff;
+  box-shadow: 0 3px 0 0 oklch(30% 0.15 260), 0 6px 8px -4px oklch(30% 0.12 260 / .35), inset 0 1px 0 oklch(100% 0 0 / .22);
+}
+body.mc-home.mc-day .btn--primary:hover {
+  background: oklch(50% 0.19 258);
+  border-color: oklch(34% 0.16 260);
+  color: #fff;
+  box-shadow: 0 4px 0 0 oklch(30% 0.15 260), 0 8px 10px -4px oklch(30% 0.12 260 / .35), inset 0 1px 0 oklch(100% 0 0 / .22);
+}
 body.mc-home.mc-day .eyebrow { color: oklch(35% 0.02 85); }
 body.mc-home.mc-day .hero h1 .hl { color: oklch(48% 0.16 135); }
 body.mc-home.mc-day .hero .lede {

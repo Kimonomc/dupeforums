@@ -69,7 +69,6 @@ class ResourceAutoReviewService
                 $changed = $newCat;
             }
             DB::execute("UPDATE resources SET status='approved' WHERE id=?", [$resourceId]);
-            \App\Services\IncentiveService::onApproved($resourceId);
             BadgeService::check((int)$r['user_id']);
             $up = XpService::award((int)$r['user_id'], 50, 'publish_resource');
             LevelService::recalc((int)$r['user_id']);

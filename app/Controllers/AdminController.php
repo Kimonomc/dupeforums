@@ -365,7 +365,6 @@ class AdminController extends Controller
         $before = DB::queryOne("SELECT user_id, title, status FROM resources WHERE id=?", [$id]);
         DB::execute("UPDATE resources SET status='approved' WHERE id=?", [$id]);
         if ($before && $before['status'] !== 'approved') {
-            \App\Services\IncentiveService::onApproved($id);
             \App\Services\BadgeService::check($before['user_id']);
             $up = \App\Services\XpService::award((int)$before['user_id'], 50, 'publish_resource');
             \App\Services\LevelService::recalc($before['user_id']);

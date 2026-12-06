@@ -4065,21 +4065,4 @@
         <item key="0252">高性能</item>
         <item key="0253">（含手续费，下载权限已终止）。</item>
     </group>
-    <!-- 上传激励计划 -->
-    <group name="incentive">
-        <item key="title">上传激励计划</item>
-        <item key="sub">发资源赚兑换券，浏览下载天天结算铁锭利息</item>
-        <item key="t1">首发奖励</item>
-        <item key="d1">铁锭/免费资源首次通过审核，即送资源兑换券×2</item>
-        <item key="t2">每日利息</item>
-        <item key="d2">按昨日浏览×0.05＋下载×0.3 结算铁锭，单资源每日上限 200</item>
-        <item key="t3">优质加成</item>
-        <item key="d3">评分≥4.5 且≥3 条评价：利息×1.5 再+10；≥4.8 且≥5 条：×2 再+20</item>
-        <item key="stat_total">累计结算</item>
-        <item key="stat_res">参与资源</item>
-        <item key="stat_yday">昨日结算</item>
-        <item key="top">资源收益榜</item>
-        <item key="cta">立即发布资源</item>
-        <item key="cta2">浏览资源库</item>
-        <item key="unit">铁锭</item>
-    </group></language>
+    

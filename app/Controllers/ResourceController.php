@@ -229,12 +229,7 @@ class ResourceController extends Controller
         );
 
         // 浏览量+1
-        // 浏览量：会话内每日去重 +1，供上传激励计划每日结算差分
-        $vk = 'rv_' . (int)$r['id'];
-        if (($_SESSION[$vk] ?? '') !== date('Y-m-d')) {
-            $_SESSION[$vk] = date('Y-m-d');
-            DB::execute("UPDATE resources SET views=views+1 WHERE id=?", [(int)$r['id']]);
-        }
+        DB::execute("UPDATE resources SET sales_count = sales_count WHERE id=?", [$id]); // 占位，资源无独立 views 字段
 
         return $this->view('resources/show', [
             'title' => $r['title'],

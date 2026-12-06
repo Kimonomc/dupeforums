@@ -4063,4 +4063,21 @@
         <item key="0252">High performance</item>
         <item key="0253"> (fee included; download access terminated).</item>
     </group>
-</language>
+    <!-- Upload incentive program -->
+    <group name="incentive">
+        <item key="title">Upload Incentive Program</item>
+        <item key="sub">Publish resources to earn vouchers plus daily iron interest on views and downloads</item>
+        <item key="t1">First-release Reward</item>
+        <item key="d1">Iron-priced or free resources grant 2 resource vouchers on first approval</item>
+        <item key="t2">Daily Interest</item>
+        <item key="d2">Settled daily: yesterday's views×0.05 + downloads×0.3, capped at 200 iron per resource</item>
+        <item key="t3">Quality Bonus</item>
+        <item key="d3">Rating ≥4.5 with ≥3 reviews: interest ×1.5 plus +10; ≥4.8 with ≥5: ×2 plus +20</item>
+        <item key="stat_total">Total settled</item>
+        <item key="stat_res">Participating resources</item>
+        <item key="stat_yday">Settled yesterday</item>
+        <item key="top">Top earning resources</item>
+        <item key="cta">Publish a resource</item>
+        <item key="cta2">Browse resources</item>
+        <item key="unit">iron</item>
+    </group></language>

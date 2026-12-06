@@ -142,6 +142,13 @@ class HomeController extends Controller
             'purchases' => (int)DB::scalar("SELECT COUNT(*) FROM orders WHERE status='paid'"),
         ];
 
+        // 上传激励计划：累计/昨日结算与收益榜
+        $incentive = [
+            'total_iron' => (int)DB::scalar("SELECT COALESCE(SUM(total_iron),0) FROM incentive_settlements"),
+            'resources' => (int)DB::scalar("SELECT COUNT(*) FROM resources WHERE status='approved' AND deleted_at IS NULL AND (currency='iron' OR is_free=1)"),
+            'yesterday' => (int)DB::scalar("SELECT COALESCE(SUM(total_iron),0) FROM incentive_settlements WHERE settle_date=?", [date('Y-m-d', strtotime('-1 day'))]),
+            'top' => DB::query("SELECT s.resource_id, r.title, SUM(s.total_iron) AS earned FROM incentive_settlements s JOIN resources r ON r.id=s.resource_id WHERE s.total_iron>0 GROUP BY s.resource_id, r.title ORDER BY earned DESC LIMIT 3"),
+        ];
         return $this->view('home/index', [
             'title' => __('home.title'),
             'latest' => $latest,
@@ -152,6 +159,7 @@ class HomeController extends Controller
             'hotThreads' => $hotThreads,
             'notice' => $notice,
             'stats' => $stats,
+            'incentive' => $incentive,
         ]);
     }
 

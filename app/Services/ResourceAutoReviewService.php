@@ -69,6 +69,7 @@ class ResourceAutoReviewService
                 $changed = $newCat;
             }
             DB::execute("UPDATE resources SET status='approved' WHERE id=?", [$resourceId]);
+            \App\Services\IncentiveService::onApproved($resourceId);
             BadgeService::check((int)$r['user_id']);
             $up = XpService::award((int)$r['user_id'], 50, 'publish_resource');
             LevelService::recalc((int)$r['user_id']);
@@ -97,7 +98,7 @@ class ResourceAutoReviewService
     private static function callModel(string $model, string $system, string $user): ?array
     {
         try {
-            $base = rtrim((string)(env('ARK_BASE_URL') ?: 'https://your-ai-gateway.example/v1'), '/');
+            $base = rtrim((string)(env('ARK_BASE_URL') ?: 'https://api.lovemc.cn/v1'), '/');
             $key = (string)(env('ARK_API_KEY') ?: '');
             if ($key === '') return null;
             $ch = curl_init($base . '/chat/completions');

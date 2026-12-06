@@ -255,7 +255,58 @@ foreach ($categories as $c) {
   </section>
   <?php endif; ?>
 
-  <!-- ===== 社区体系 ===== -->
+  <!-- ===== 上传激励计划 ===== -->
+  <section class="sec" id="incentive">
+    <div class="wrap">
+      <header class="sechead reveal">
+        <div>
+          <h2><?= \App\Core\__('incentive.title') ?></h2>
+          <p><?= \App\Core\__('incentive.sub') ?></p>
+        </div>
+        <a class="more" href="<?= url('/resources/create') ?>"><?= \App\Core\__('incentive.cta') ?></a>
+      </header>
+
+      <div class="inc__tiles">
+        <div class="inc__t reveal">
+          <span class="inc__n">1</span>
+          <h3><?= \App\Core\__('incentive.t1') ?></h3>
+          <p><?= \App\Core\__('incentive.d1') ?></p>
+        </div>
+        <div class="inc__t reveal">
+          <span class="inc__n">2</span>
+          <h3><?= \App\Core\__('incentive.t2') ?></h3>
+          <p><?= \App\Core\__('incentive.d2') ?></p>
+        </div>
+        <div class="inc__t reveal">
+          <span class="inc__n">3</span>
+          <h3><?= \App\Core\__('incentive.t3') ?></h3>
+          <p><?= \App\Core\__('incentive.d3') ?></p>
+        </div>
+      </div>
+
+      <div class="inc__stats reveal">
+        <div><b><?= number_format((int)$incentive['total_iron']) ?></b><span><?= \App\Core\__('incentive.stat_total') ?>（<?= \App\Core\__('incentive.unit') ?>）</span></div>
+        <div><b><?= (int)$incentive['resources'] ?></b><span><?= \App\Core\__('incentive.stat_res') ?></span></div>
+        <div><b><?= number_format((int)$incentive['yesterday']) ?></b><span><?= \App\Core\__('incentive.stat_yday') ?>（<?= \App\Core\__('incentive.unit') ?>）</span></div>
+      </div>
+
+      <?php if (!empty($incentive['top'])): ?>
+      <div class="inc__top reveal">
+        <h4><?= \App\Core\__('incentive.top') ?></h4>
+        <ol>
+          <?php foreach ($incentive['top'] as $t): ?>
+          <li><a href="<?= url('/resources/' . (int)$t['resource_id']) ?>"><?= e($t['title']) ?></a><b>+<?= (int)$t['earned'] ?></b></li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+      <?php endif; ?>
+
+      <div class="inc__cta reveal">
+        <a class="btn btn--primary" href="<?= url('/resources/create') ?>"><?= \App\Core\__('incentive.cta') ?></a>
+        <a class="btn btn--outline" href="<?= url('/resources') ?>"><?= \App\Core\__('incentive.cta2') ?></a>
+      </div>
+    </div>
+  </section>  <!-- ===== 社区体系 ===== -->
   <section class="sec" id="member">
     <div class="wrap">
       <header class="sechead reveal">
